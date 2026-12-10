@@ -1,0 +1,129 @@
+// ============================================================================
+// 03_Inventory_FoodCost_Measures.dax — Semi-Additive Inventory & Food Cost
+// ============================================================================
+
+// Semi-additive Opening (MIN DateKey in filter context)
+Inventory Opening Qty =
+VAR FirstDateKey = MIN ( FactInventoryDailySnapshot[DateKey] )
+RETURN
+CALCULATE (
+    SUM ( FactInventoryDailySnapshot[OpeningQty] ),
+    FactInventoryDailySnapshot[DateKey] = FirstDateKey
+)
+
+Inventory Opening Cost (RM) =
+VAR FirstDateKey = MIN ( FactInventoryDailySnapshot[DateKey] )
+RETURN
+CALCULATE (
+    SUM ( FactInventoryDailySnapshot[OpeningCostRM] ),
+    FactInventoryDailySnapshot[DateKey] = FirstDateKey
+)
+
+// Semi-additive Closing (MAX DateKey in filter context)
+Inventory Sys Closing Qty =
+VAR LastDateKey = MAX ( FactInventoryDailySnapshot[DateKey] )
+RETURN
+CALCULATE (
+    SUM ( FactInventoryDailySnapshot[SysClosingQty] ),
+    FactInventoryDailySnapshot[DateKey] = LastDateKey
+)
+
+Inventory Actual Closing Qty =
+VAR LastDateKey = MAX ( FactInventoryDailySnapshot[DateKey] )
+RETURN
+CALCULATE (
+    SUM ( FactInventoryDailySnapshot[ActualClosingQty] ),
+    FactInventoryDailySnapshot[DateKey] = LastDateKey
+)
+
+Inventory Sys Closing Cost (RM) =
+VAR LastDateKey = MAX ( FactInventoryDailySnapshot[DateKey] )
+RETURN
+CALCULATE (
+    SUM ( FactInventoryDailySnapshot[SysClosingCostRM] ),
+    FactInventoryDailySnapshot[DateKey] = LastDateKey
+)
+
+Inventory Actual Closing Cost (RM) =
+VAR LastDateKey = MAX ( FactInventoryDailySnapshot[DateKey] )
+RETURN
+CALCULATE (
+    SUM ( FactInventoryDailySnapshot[ActualClosingCostRM] ),
+    FactInventoryDailySnapshot[DateKey] = LastDateKey
+)
+
+// Additive Flow Measures
+Inventory Receive Qty = SUM ( FactInventoryDailySnapshot[ReceiveQty] )
+Inventory Return Qty = SUM ( FactInventoryDailySnapshot[ReturnQty] )
+Inventory Net Transfer Qty = SUM ( FactInventoryDailySnapshot[NetTransferQty] )
+Inventory Theoretical Usage Qty = SUM ( FactInventoryDailySnapshot[TheoreticalUsageQty] )
+Inventory Waste Qty = SUM ( FactInventoryDailySnapshot[WasteQty] )
+
+Inventory Receive Cost (RM) =
+SUMX ( FactInventoryDailySnapshot, FactInventoryDailySnapshot[ReceiveQty] * FactInventoryDailySnapshot[UnitCostRM] )
+
+Inventory Waste Cost (RM) =
+SUMX ( FactInventoryDailySnapshot, FactInventoryDailySnapshot[WasteQty] * FactInventoryDailySnapshot[UnitCostRM] )
+
+Inventory Closing Variance Qty =
+[Inventory Actual Closing Qty] - [Inventory Sys Closing Qty]
+
+Inventory Closing Variance Cost (RM) =
+[Inventory Actual Closing Cost (RM)] - [Inventory Sys Closing Cost (RM)]
+
+Inventory Total Variance Cost (RM) =
+[Inventory Closing Variance Cost (RM)] - [Inventory Waste Cost (RM)]
+
+Shrinkage % of Net Sales =
+DIVIDE ( [Inventory Total Variance Cost (RM)], [Net Sales (RM)], BLANK () ) * 100
+
+Usage UPT =
+DIVIDE ( [Inventory Theoretical Usage Qty], DIVIDE ( [Net Sales (RM)], 1000, BLANK () ), BLANK () )
+
+DOH (Days) =
+VAR DaysInContext = COUNTROWS ( VALUES ( DimDate[DateKey] ) )
+VAR AvgDailyUsageCost = DIVIDE (
+    SUMX ( FactInventoryDailySnapshot, FactInventoryDailySnapshot[TheoreticalUsageQty] * FactInventoryDailySnapshot[UnitCostRM] ),
+    DaysInContext,
+    BLANK ()
+)
+RETURN
+DIVIDE ( [Inventory Actual Closing Cost (RM)], AvgDailyUsageCost, BLANK () )
+
+Theoretical Food Cost (RM) =
+SUM ( FactSalesLineItems[TheoreticalFoodCostRM] )
+
+Theoretical Food Cost % =
+DIVIDE ( [Theoretical Food Cost (RM)], [Net Sales (RM)], BLANK () ) * 100
+
+Actual Food Cost (RM) =
+CALCULATE (
+    [Inventory Opening Cost (RM)]
+        + [Inventory Receive Cost (RM)]
+        - SUMX ( FactInventoryDailySnapshot, FactInventoryDailySnapshot[ReturnQty] * FactInventoryDailySnapshot[UnitCostRM] )
+        + SUMX ( FactInventoryDailySnapshot, FactInventoryDailySnapshot[NetTransferQty] * FactInventoryDailySnapshot[UnitCostRM] )
+        - [Inventory Actual Closing Cost (RM)],
+    DimInventoryItem[H1_Category] = "Food"
+)
+
+Actual Food Cost % =
+DIVIDE ( [Actual Food Cost (RM)], [Net Sales (RM)], BLANK () ) * 100
+
+Food Cost Variance % =
+[Actual Food Cost %] - [Theoretical Food Cost %]
+
+Purchase Price Variance (PPV RM) =
+SUM ( FactGoodsReceived[PPV_AmountRM] )
+
+Supplier OTIF % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( FactGoodsReceived ), FactGoodsReceived[IsOnTime] = TRUE (), FactGoodsReceived[IsInFull] = TRUE () ),
+    COUNTROWS ( FactGoodsReceived ),
+    BLANK ()
+) * 100
+
+// Field Parameter: Quantity vs Cost Toggle
+FP_Inventory_Unit_Toggle = {
+    ("Quantity", NAMEOF('FactInventoryDailySnapshot'[Inventory Total Variance Qty]), 0),
+    ("Cost (RM)", NAMEOF('FactInventoryDailySnapshot'[Inventory Total Variance Cost (RM)]), 1)
+}

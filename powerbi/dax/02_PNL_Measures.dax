@@ -1,0 +1,86 @@
+// ============================================================================
+// 02_PNL_Measures.dax — Display Folder: 02. Management P&L (IMP-01 Sign-Safe)
+// ============================================================================
+
+PNL Actual (RM) =
+SUM ( FactPNL[ActualRM] )
+
+PNL Budget (RM) =
+SUM ( FactPNL[BudgetRM] )
+
+PNL Prior Year (RM) =
+SUM ( FactPNL[PriorYearRM] )
+
+PNL Full Year Budget (RM) =
+SUM ( FactPNL[FullYearBudgetRM] )
+
+PNL Net Sales (RM) =
+CALCULATE ( [PNL Actual (RM)], DimGLAccount[Level1Section] = "Net Sales" )
+
+PNL Net Sales Budget (RM) =
+CALCULATE ( [PNL Budget (RM)], DimGLAccount[Level1Section] = "Net Sales" )
+
+PNL Total COGS (RM) =
+CALCULATE ( [PNL Actual (RM)], DimGLAccount[Level1Section] = "COGS" )
+
+PNL Total COGS Budget (RM) =
+CALCULATE ( [PNL Budget (RM)], DimGLAccount[Level1Section] = "COGS" )
+
+PNL GP without Service Charge (RM) =
+[PNL Net Sales (RM)] - [PNL Total COGS (RM)]
+
+PNL GP without SC Budget (RM) =
+[PNL Net Sales Budget (RM)] - [PNL Total COGS Budget (RM)]
+
+PNL Other Income (RM) =
+CALCULATE ( [PNL Actual (RM)], DimGLAccount[Level1Section] = "Other Income" )
+
+PNL GP with Service Charge (RM) =
+[PNL GP without Service Charge (RM)] + [PNL Other Income (RM)]
+
+PNL Restaurant Labour (RM) =
+CALCULATE ( [PNL Actual (RM)], DimGLAccount[Level1Section] = "Restaurant Labour" )
+
+PNL Controllable OPEX (RM) =
+CALCULATE ( [PNL Actual (RM)], DimGLAccount[Level2Group] = "Controllable OPEX" )
+
+PNL Non-Controllable OPEX (RM) =
+CALCULATE ( [PNL Actual (RM)], DimGLAccount[Level2Group] = "Non-Controllable OPEX" )
+
+PNL EBITDA (Before LTIP & FOREX) (RM) =
+[PNL GP with Service Charge (RM)]
+    - [PNL Restaurant Labour (RM)]
+    - [PNL Controllable OPEX (RM)]
+    - [PNL Non-Controllable OPEX (RM)]
+
+PNL % of Net Sales =
+DIVIDE ( [PNL Actual (RM)], [PNL Net Sales (RM)], BLANK () )
+
+PNL GP Margin % (Without SC) =
+DIVIDE ( [PNL GP without Service Charge (RM)], [PNL Net Sales (RM)], BLANK () )
+
+PNL GP Margin % (With SC) =
+DIVIDE ( [PNL GP with Service Charge (RM)], [PNL Net Sales (RM)], BLANK () )
+
+PNL EBITDA Margin % =
+DIVIDE ( [PNL EBITDA (Before LTIP & FOREX) (RM)], [PNL Net Sales (RM)], BLANK () )
+
+// IMP-01: Unified Sign-Aware Variance (Positive = Always Favorable!)
+PNL Favorable Variance vs Budget (RM) =
+SUMX (
+    FactPNL,
+    VAR Act = FactPNL[ActualRM]
+    VAR Bud = FactPNL[BudgetRM]
+    VAR Dir = RELATED ( DimGLAccount[VarianceFavorableDirection] )
+    RETURN
+        IF ( Dir = "HIGHER_IS_BETTER", Act - Bud, Bud - Act )
+)
+
+PNL GP without SC vs Budget (RM) =
+[PNL GP without Service Charge (RM)] - [PNL GP without SC Budget (RM)]
+
+PNL Favorable Variance vs Budget % =
+DIVIDE ( [PNL Favorable Variance vs Budget (RM)], ABS ( [PNL Budget (RM)] ), BLANK () )
+
+PNL Balance to Go (RM) =
+[PNL Full Year Budget (RM)] - [PNL Actual (RM)]

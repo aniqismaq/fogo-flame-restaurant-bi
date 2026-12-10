@@ -1,0 +1,43 @@
+FeedbackCategoryID,ComplaintCategory,FoodType,SeverityWeight
+FBC-01,Food,PERI-PERI Chicken,1.4
+FBC-02,Food,Sides & Shareables,1.4
+FBC-03,Food,Burgers & Wraps,1.4
+FBC-04,Food,Soft Drinks,1.4
+FBC-05,Food,Desserts,1.4
+FBC-06,Food,Others,1.4
+FBC-07,SOS,PERI-PERI Chicken,1.3
+FBC-08,SOS,Sides & Shareables,1.3
+FBC-09,SOS,Burgers & Wraps,1.3
+FBC-10,SOS,Soft Drinks,1.3
+FBC-11,SOS,Desserts,1.3
+FBC-12,SOS,Others,1.3
+FBC-13,Cleanliness,PERI-PERI Chicken,1.3
+FBC-14,Cleanliness,Sides & Shareables,1.3
+FBC-15,Cleanliness,Burgers & Wraps,1.3
+FBC-16,Cleanliness,Soft Drinks,1.3
+FBC-17,Cleanliness,Desserts,1.3
+FBC-18,Cleanliness,Others,1.3
+FBC-19,Comfort,PERI-PERI Chicken,1.0
+FBC-20,Comfort,Sides & Shareables,1.0
+FBC-21,Comfort,Burgers & Wraps,1.0
+FBC-22,Comfort,Soft Drinks,1.0
+FBC-23,Comfort,Desserts,1.0
+FBC-24,Comfort,Others,1.0
+FBC-25,Ordering,PERI-PERI Chicken,1.1
+FBC-26,Ordering,Sides & Shareables,1.1
+FBC-27,Ordering,Burgers & Wraps,1.1
+FBC-28,Ordering,Soft Drinks,1.1
+FBC-29,Ordering,Desserts,1.1
+FBC-30,Ordering,Others,1.1
+FBC-31,People,PERI-PERI Chicken,1.2
+FBC-32,People,Sides & Shareables,1.2
+FBC-33,People,Burgers & Wraps,1.2
+FBC-34,People,Soft Drinks,1.2
+FBC-35,People,Desserts,1.2
+FBC-36,People,Others,1.2
+FBC-37,Others,PERI-PERI Chicken,0.9
+FBC-38,Others,Sides & Shareables,0.9
+FBC-39,Others,Burgers & Wraps,0.9
+FBC-40,Others,Soft Drinks,0.9
+FBC-41,Others,Desserts,0.9
+FBC-42,Others,Others,0.9

@@ -1,0 +1,62 @@
+// ============================================================================
+// 07_Customer_VoC_Measures.dax — HWI4Y (IMP-08 Guest Covers clarity)
+// ============================================================================
+
+Survey Responses = COUNTROWS ( FactCustomerFeedback )
+
+Promoter Count =
+CALCULATE ( [Survey Responses], FactCustomerFeedback[NPS_Bucket] = "Promoter" )
+
+Detractor Count =
+CALCULATE ( [Survey Responses], FactCustomerFeedback[NPS_Bucket] = "Detractor" )
+
+NPS % =
+DIVIDE ( [Promoter Count] - [Detractor Count], [Survey Responses], BLANK () ) * 100
+
+// Top-Box Rating 5 only (**Footnote)
+Service Quality % (**Rating 5 only) =
+DIVIDE (
+    CALCULATE ( [Survey Responses], FactCustomerFeedback[ServiceRating] = 5 ),
+    [Survey Responses],
+    BLANK ()
+) * 100
+
+Food Quality % (**Rating 5 only) =
+DIVIDE (
+    CALCULATE ( [Survey Responses], FactCustomerFeedback[FoodRating] = 5 ),
+    [Survey Responses],
+    BLANK ()
+) * 100
+
+Compliment Count =
+CALCULATE ( [Survey Responses], FactCustomerFeedback[FeedbackSentiment] = "Compliment" )
+
+Complaint Count =
+CALCULATE ( [Survey Responses], FactCustomerFeedback[FeedbackSentiment] = "Complaint" )
+
+Complaints per 1000 Guest Covers =
+DIVIDE ( [Complaint Count], DIVIDE ( [Guest Covers], 1000, BLANK () ), BLANK () )
+
+Complaints per RM 10K Sales =
+DIVIDE ( [Complaint Count], DIVIDE ( [Net Sales (RM)], 10000, BLANK () ), BLANK () )
+
+Promoters Needed for 60% Target =
+VAR Tot = [Survey Responses]
+VAR Diff = [Promoter Count] - [Detractor Count]
+VAR TargetFrac = 0.60
+VAR RawNeeded = DIVIDE ( TargetFrac * Tot - Diff, 1 - TargetFrac, 0 )
+RETURN
+IF ( [NPS %] >= 60 || ISBLANK ( Tot ), 0, MAX ( 0, ROUNDUP ( RawNeeded, 0 ) ) )
+
+Tier Peer Avg NPS % =
+CALCULATE (
+    [NPS %],
+    REMOVEFILTERS ( DimCasa[CasaName], DimCasa[CasaID] ),
+    VALUES ( DimCasa[OutletTier] )
+)
+
+// Field Parameter: HWI4Y vs Guest Covers vs Net Sales
+FP_HWI4Y_Denominator = {
+    ("vs Guest Covers", NAMEOF('FactCustomerFeedback'[Complaints per 1000 Guest Covers]), 0),
+    ("vs Net Sales (RM '10K)", NAMEOF('FactCustomerFeedback'[Complaints per RM 10K Sales]), 1)
+}

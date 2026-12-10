@@ -1,0 +1,17 @@
+Table,WarehouseRows,CompletenessPct,UniquenessPct,ValidityPct,ReferentialIntegrityPct,OverallDQScore
+DimDate,728,100.0,100.0,100.0,100.0,100.0
+DimCasa,6,100.0,100.0,100.0,100.0,100.0
+DimInventoryItem,120,100.0,100.0,100.0,100.0,100.0
+DimPrepItem,35,100.0,100.0,100.0,100.0,100.0
+DimGLAccount,42,100.0,100.0,100.0,100.0,100.0
+FactSales,410201,100.0,100.0,100.0,100.0,100.0
+FactSalesLineItems,893861,100.0,100.0,100.0,100.0,100.0
+FactPurchases,38787,100.0,100.0,100.0,100.0,100.0
+FactGoodsReceived,38688,100.0,100.0,100.0,100.0,100.0
+FactInventoryMovements,786839,100.0,100.0,100.0,100.0,100.0
+FactInventoryDailySnapshot,466560,100.0,100.0,100.0,100.0,100.0
+FactProduction,136010,100.0,100.0,100.0,100.0,100.0
+FactLabourHours,29808,100.0,100.0,100.0,100.0,100.0
+FactCustomerFeedback,18000,100.0,100.0,100.0,100.0,100.0
+FactPNL,6048,100.0,100.0,100.0,100.0,100.0
+FactSalesForecast,4368,100.0,100.0,100.0,100.0,100.0

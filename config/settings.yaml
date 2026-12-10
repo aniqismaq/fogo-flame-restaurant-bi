@@ -1,0 +1,73 @@
+project:
+  name: "Fogo & Flame Kitchen BI Platform"
+  company: "Fogo & Flame Kitchen Sdn. Bhd."
+  currency: "RM"
+  currency_iso: "MYR"
+  seed: 42
+
+fiscal_calendar:
+  fy2026_start: "2025-03-03"
+  fy2026_end: "2026-03-01"
+  fy2027_start: "2026-03-02"
+  fy2027_end: "2027-02-28"
+  periods_per_year: 13
+  weeks_per_period: 4
+  days_per_week: 7
+  as_of_date: "2026-12-10"
+  as_of_time: "16:00"
+  as_of_fiscal_year: "FY2027"
+  as_of_fiscal_period: "P11"
+  as_of_fiscal_week: "WK42"
+
+commercial_rules:
+  sst_rate: 0.06
+  service_charge_rate: 0.10
+  operating_hours_start: "10:00"
+  operating_hours_end: "22:00"
+  slot_minutes: 30
+  whole_chicken_cook_lead_hours: 1
+  forecast_cutoff_weekday: "Tuesday"
+  guest_covers_multiplier:
+    EAT_IN: 1.80
+    TAKE_AWAY: 1.00
+    DELIVERY: 1.00
+
+targets:
+  nps_target: 60.0
+  service_quality_target: 60.0
+  food_quality_target: 60.0
+  otif_target_pct: 95.0
+  shrinkage_alert_pct: -1.0
+  reconciliation_tolerance_rm: 1.00
+
+paths:
+  raw_dir: "data/raw"
+  staging_dir: "data/staging"
+  processed_dir: "data/processed"
+  powerbi_export_dir: "data/processed/powerbi_export"
+  rejected_dir: "data/rejected"
+  reference_dir: "data/reference"
+  duckdb_path: "database/fogo_flame_bi.duckdb"
+  schema_dir: "database/schema"
+  views_dir: "database/views"
+  queries_dir: "database/queries"
+  excel_reports_dir: "excel/reports"
+  powerbi_dir: "powerbi"
+  outputs_reports_dir: "outputs/reports"
+  outputs_charts_dir: "outputs/charts"
+  outputs_logs_dir: "outputs/logs"
+  docs_dir: "docs"
+
+ui_palette:
+  primary_teal: "#0F766E"
+  deep_slate: "#1E293B"
+  flame_accent: "#D9480F"
+  positive_green: "#15803D"
+  positive_tint: "#DCFCE7"
+  negative_red: "#B91C1C"
+  negative_tint: "#FEE2E2"
+  caution_amber: "#B45309"
+  caution_tint: "#FEF3C7"
+  canvas_bg: "#F8FAFC"
+  card_surface: "#FFFFFF"
+  hairline_border: "#E2E8F0"

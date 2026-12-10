@@ -1,0 +1,19 @@
+SupplierID,SupplierName,SupplierCategory,ContractLeadTimeDays,PaymentTermsDays,HalalCertExpiry,State,IsActive
+SUP-01,Ayam Prima Halal Sdn Bhd,Fresh Proteins,1,14,2027-08-31,Selangor,True
+SUP-02,Dindings Poultry Supply,Fresh Proteins,1,21,2027-06-30,Perak,True
+SUP-03,Klang Valley Dairy & Cheese,Dairy & Chilled,2,30,2027-09-15,Selangor,True
+SUP-04,Golden Frost Foodservice,Frozen Products,2,30,2027-10-01,Selangor,True
+SUP-05,Artisan Bakehouse MY,Frozen Bakery,2,30,2027-07-20,Kuala Lumpur,True
+SUP-06,Cameron Highlands Fresh Farms,Fresh Produce,1,14,2027-12-31,Pahang,True
+SUP-07,Selangor Agro Greens,Fresh Produce,1,14,2027-11-30,Selangor,True
+SUP-08,Peri-Peri Spice & Sauce Mfg,Sauces & Spices,3,45,2028-01-15,Selangor,True
+SUP-09,Nusantara Dry Goods Trading,Ambient & Dry,3,30,2027-10-31,Selangor,True
+SUP-10,F&N Beverages Marketing,Beverages,2,30,2028-03-01,Selangor,True
+SUP-11,Kopi & Citrus Roasters MY,Coffee & Juice,3,30,2027-09-30,Kuala Lumpur,True
+SUP-12,EcoPack Malaysia Sdn Bhd,Packaging,3,30,2027-12-31,Selangor,True
+SUP-13,SwiftPrint POS Supplies,Paper & Rolls,4,30,2027-12-31,Selangor,True
+SUP-14,Ecolab Hygiene MY,Cleaning Chemicals,3,45,2027-11-15,Selangor,True
+SUP-15,CleanPro Sanitation Tools,Cleaning Equipment,4,30,2027-12-31,Selangor,True
+SUP-16,ChefMaster Kitchen Essentials,Kitchen Consumables,3,30,2027-12-31,Kuala Lumpur,True
+SUP-17,Bara Charcoal & Grill Fuel,Fuel & Charcoal,2,30,2027-12-31,Selangor,True
+SUP-18,Vanguard Hospitality Apparel,Uniforms & PPE,5,45,2027-12-31,Selangor,True

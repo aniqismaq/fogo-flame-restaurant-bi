@@ -1,0 +1,121 @@
+SKU_ID,SKU_Name,H1_Category,H2_GroupName,H3_ConsolidatedName,PurchaseUOM,RecipeUOM,PackToRecipeFactor,StandardCostPerRecipeUOM,CountType,ExcludeOrdering,AllowWastage,GL_Code,DefaultGLAccountID,ShelfLifeDays,ReorderPointQty,ParLevelQty,MOQ,PrimarySupplierID,HalalCertified,Status
+SKU-001,Whole Chicken Fresh 1.3kg (Halal),Food,Fresh Proteins,Whole Chicken,ctn,pc,10.0,14.5,DAILY,False,True,5010,GL-2010,3,45,95,20,SUP-01,True,A
+SKU-002,Chicken Thigh Skin-On Espetada Cut,Food,Fresh Proteins,Chicken Cuts,kg,g,1000.0,0.022,DAILY,False,True,5010,GL-2010,3,12000,28000,5000,SUP-01,True,A
+SKU-003,Boneless Chicken Breast Fillet,Food,Fresh Proteins,Chicken Cuts,kg,g,1000.0,0.021,DAILY,False,True,5010,GL-2010,3,15000,35000,5000,SUP-01,True,A
+SKU-004,Chicken Winglets & Drumettes,Food,Fresh Proteins,Chicken Wings,kg,pc,22.0,0.92,DAILY,False,True,5010,GL-2010,3,220,520,110,SUP-02,True,A
+SKU-005,Chicken Livers Fresh Chilled,Food,Fresh Proteins,Chicken Offal,kg,g,1000.0,0.011,DAILY,False,True,5010,GL-2010,2,3000,7000,2000,SUP-02,True,A
+SKU-006,Chicken Tenderloins Chilled,Food,Fresh Proteins,Chicken Cuts,kg,g,1000.0,0.023,DAILY,False,True,5010,GL-2010,3,9000,20000,5000,SUP-01,True,A
+SKU-007,Fresh Halal Beef Patties 150g,Food,Fresh Proteins,Beef Proteins,box,pc,24.0,4.2,DAILY,False,True,5010,GL-2010,4,48,120,24,SUP-01,True,A
+SKU-008,Smoked Chicken Slices,Food,Fresh Proteins,Deli Poultry,pkt,g,1000.0,0.028,DAILY,False,True,5010,GL-2010,7,2000,5000,1000,SUP-02,True,A
+SKU-009,Fresh Eggs Grade A (Tray 30s),Food,Fresh Proteins,Eggs & Dairy,ctn,pc,30.0,0.48,DAILY,False,True,5010,GL-2010,14,60,150,30,SUP-03,True,A
+SKU-010,Halloumi Grilling Cheese Block,Food,Fresh Proteins,Specialty Cheese,pkt,g,250.0,0.055,DAILY,False,True,5010,GL-2010,14,1500,4000,500,SUP-03,True,A
+SKU-011,Cheddar Cheese Slices,Food,Fresh Proteins,Sliced Cheese,pkt,pc,84.0,0.52,DAILY,False,True,5010,GL-2010,21,168,420,84,SUP-03,True,A
+SKU-012,Cream Cheese Block 1kg,Food,Fresh Proteins,Dairy & Cream,pkt,g,1000.0,0.036,DAILY,False,True,5010,GL-2010,14,2000,5000,1000,SUP-03,True,A
+SKU-013,Unsalted Butter Block 250g,Food,Fresh Proteins,Dairy & Cream,pkt,g,250.0,0.042,DAILY,False,True,5010,GL-2010,30,1500,4000,500,SUP-03,True,A
+SKU-014,Whipping Cream UHT 1L,Food,Fresh Proteins,Dairy & Cream,ctn,mL,1000.0,0.018,DAILY,False,True,5010,GL-2010,21,2000,6000,1000,SUP-03,True,A
+SKU-015,Frozen Whole Chicken Backup 1.3kg,Food,Frozen,Whole Chicken Backup,ctn,pc,10.0,13.8,WEEKLY,False,True,5020,GL-2020,90,20,50,10,SUP-04,True,A
+SKU-016,Sweet Potato Fries 2.5kg,Food,Frozen,Potato Sides,bag,g,2500.0,0.014,DAILY,False,True,5020,GL-2020,120,10000,25000,2500,SUP-04,True,A
+SKU-017,Regular Skin-On Fries 2.5kg,Food,Frozen,Potato Sides,bag,g,2500.0,0.0085,DAILY,False,True,5020,GL-2020,120,20000,50000,5000,SUP-04,True,A
+SKU-018,Corn-on-the-Cob Frozen Half-Ear,Food,Frozen,Frozen Veg Sides,ctn,pc,48.0,1.35,DAILY,False,True,5020,GL-2020,120,96,240,48,SUP-04,True,A
+SKU-019,Mixed Vegetables Frozen 2kg,Food,Frozen,Frozen Veg Sides,bag,g,2000.0,0.009,DAILY,False,True,5020,GL-2020,120,8000,20000,2000,SUP-04,True,A
+SKU-020,Pita Bread Frozen (Pack 10),Food,Frozen,Bread & Wraps,pkt,pc,10.0,1.15,DAILY,False,True,5020,GL-2020,60,60,180,20,SUP-05,True,A
+SKU-021,Portuguese Rolls Frozen (Pack 12),Food,Frozen,Bread & Wraps,pkt,pc,12.0,1.3,DAILY,False,True,5020,GL-2020,60,84,240,24,SUP-05,True,A
+SKU-022,Tortilla Wraps 10-inch (Pack 12),Food,Frozen,Bread & Wraps,pkt,pc,12.0,1.1,DAILY,False,True,5020,GL-2020,60,60,168,24,SUP-05,True,A
+SKU-023,Garlic Bread Baguettes Frozen,Food,Frozen,Bread & Wraps,ctn,pc,24.0,1.65,DAILY,False,True,5020,GL-2020,60,48,120,24,SUP-05,True,A
+SKU-024,Caramel Cheesecake Portions,Food,Frozen,Frozen Desserts,box,pc,12.0,5.8,WEEKLY,False,True,5020,GL-2020,90,24,60,12,SUP-05,True,A
+SKU-025,Chocolate Lava Muffins,Food,Frozen,Frozen Desserts,box,pc,12.0,4.9,WEEKLY,False,True,5020,GL-2020,90,24,60,12,SUP-05,True,A
+SKU-026,Vanilla Gelato Tub 2L,Food,Frozen,Frozen Desserts,tub,g,1500.0,0.025,WEEKLY,False,True,5020,GL-2020,90,3000,7500,1500,SUP-04,True,A
+SKU-027,Romaine Caesar Lettuce,Food,Fresh Produce,Leafy Greens,kg,g,1000.0,0.015,DAILY,False,True,5030,GL-2030,4,4000,9000,1000,SUP-06,True,A
+SKU-028,Iceberg Burger Lettuce,Food,Fresh Produce,Leafy Greens,kg,g,1000.0,0.011,DAILY,False,True,5030,GL-2030,4,5000,11000,1000,SUP-06,True,A
+SKU-029,Baby Spinach Fresh,Food,Fresh Produce,Leafy Greens,kg,g,1000.0,0.024,DAILY,False,True,5030,GL-2030,3,2000,4500,500,SUP-06,True,A
+SKU-030,Vine Tomatoes Fresh,Food,Fresh Produce,Tomatoes & Peppers,kg,g,1000.0,0.009,DAILY,False,True,5030,GL-2030,5,5000,12000,1000,SUP-06,True,A
+SKU-031,Cherry Tomatoes Punnet,Food,Fresh Produce,Tomatoes & Peppers,kg,g,1000.0,0.018,DAILY,False,True,5030,GL-2030,5,3000,7000,500,SUP-06,True,A
+SKU-032,Red Bell Peppers (Capsicum),Food,Fresh Produce,Tomatoes & Peppers,kg,g,1000.0,0.017,DAILY,False,True,5030,GL-2030,5,3500,8000,1000,SUP-06,True,A
+SKU-033,Green Bell Peppers,Food,Fresh Produce,Tomatoes & Peppers,kg,g,1000.0,0.014,DAILY,False,True,5030,GL-2030,5,2500,6000,1000,SUP-06,True,A
+SKU-034,Red Onions Fresh,Food,Fresh Produce,Aromatics,kg,g,1000.0,0.007,DAILY,False,True,5030,GL-2030,14,5000,12000,2000,SUP-07,True,A
+SKU-035,Yellow Holland Onions,Food,Fresh Produce,Aromatics,kg,g,1000.0,0.006,DAILY,False,True,5030,GL-2030,14,5000,12000,2000,SUP-07,True,A
+SKU-036,Fresh Garlic Peeled,Food,Fresh Produce,Aromatics,kg,g,1000.0,0.014,DAILY,False,True,5030,GL-2030,10,3000,7000,1000,SUP-07,True,A
+SKU-037,Fresh Imported Lemons,Food,Fresh Produce,Citrus,ctn,pc,100.0,1.15,DAILY,False,True,5030,GL-2030,10,80,200,25,SUP-07,True,A
+SKU-038,Fresh Local Limes,Food,Fresh Produce,Citrus,kg,pc,25.0,0.32,DAILY,False,True,5030,GL-2030,7,50,150,25,SUP-07,True,A
+SKU-039,Fresh Coriander Leaves,Food,Fresh Produce,Fresh Herbs,kg,g,1000.0,0.022,DAILY,False,True,5030,GL-2030,3,1000,2500,500,SUP-07,True,A
+SKU-040,Fresh Flat-Leaf Parsley,Food,Fresh Produce,Fresh Herbs,kg,g,1000.0,0.025,DAILY,False,True,5030,GL-2030,3,1000,2500,500,SUP-07,True,A
+SKU-041,Button Mushrooms Fresh,Food,Fresh Produce,Mushrooms,kg,g,1000.0,0.02,DAILY,False,True,5030,GL-2030,4,2500,6000,1000,SUP-06,True,A
+SKU-042,Shredded Cabbage & Carrot Coleslaw Mix,Food,Fresh Produce,Prepared Veg,pkt,g,1000.0,0.01,DAILY,False,True,5030,GL-2030,3,8000,18000,2000,SUP-07,True,A
+SKU-043,Fragrant White Jasmine Rice 10kg,Food,Ambient & Dry,Grains & Pasta,bag,g,10000.0,0.0045,WEEKLY,False,True,5040,GL-2040,180,20000,50000,10000,SUP-09,True,A
+SKU-044,Basmati Spicy Rice Base Mix,Food,Ambient & Dry,Grains & Pasta,bag,g,5000.0,0.0085,WEEKLY,False,True,5040,GL-2040,180,25000,60000,5000,SUP-09,True,A
+SKU-045,Penne & Macaroni Pasta 5kg,Food,Ambient & Dry,Grains & Pasta,bag,g,5000.0,0.008,WEEKLY,False,True,5040,GL-2040,365,10000,25000,5000,SUP-09,True,A
+SKU-046,Peri-Peri Basting Sauce Extra Hot 5L,Food,Ambient & Dry,Basting Sauces,btl,mL,5000.0,0.026,WEEKLY,False,True,5040,GL-2040,180,5000,15000,5000,SUP-08,True,A
+SKU-047,Peri-Peri Basting Sauce Hot 5L,Food,Ambient & Dry,Basting Sauces,btl,mL,5000.0,0.025,WEEKLY,False,True,5040,GL-2040,180,10000,25000,5000,SUP-08,True,A
+SKU-048,Peri-Peri Basting Sauce Mild 5L,Food,Ambient & Dry,Basting Sauces,btl,mL,5000.0,0.025,WEEKLY,False,True,5040,GL-2040,180,15000,35000,5000,SUP-08,True,A
+SKU-049,Peri-Peri Basting Lemon & Herb 5L,Food,Ambient & Dry,Basting Sauces,btl,mL,5000.0,0.024,WEEKLY,False,True,5040,GL-2040,180,12000,30000,5000,SUP-08,True,A
+SKU-050,Peri-Peri Basting BBQ 5L,Food,Ambient & Dry,Basting Sauces,btl,mL,5000.0,0.024,WEEKLY,False,True,5040,GL-2040,180,10000,25000,5000,SUP-08,True,A
+SKU-051,Garlic Peri-Peri Marinade 5L,Food,Ambient & Dry,Marinades,btl,mL,5000.0,0.028,WEEKLY,False,True,5040,GL-2040,180,15000,40000,5000,SUP-08,True,A
+SKU-052,Table Sauce Bottles Hot/Mild/Garlic,Food,Ambient & Dry,Condiments,ctn,btl,12.0,9.5,WEEKLY,False,True,5080,GL-2080,180,36,96,12,SUP-08,True,A
+SKU-053,Extra Virgin Olive Oil 5L,Food,Ambient & Dry,Oils & Fats,tin,mL,5000.0,0.042,WEEKLY,False,True,5040,GL-2040,365,5000,15000,5000,SUP-09,True,A
+SKU-054,Cooking Oil Palm Olein 17kg,Food,Ambient & Dry,Oils & Fats,tin,mL,18000.0,0.0055,WEEKLY,False,True,5040,GL-2040,365,36000,90000,18000,SUP-09,True,A
+SKU-055,Real Mayonnaise Catering Tub 3L,Food,Ambient & Dry,Dressings,tub,mL,3000.0,0.016,WEEKLY,False,True,5040,GL-2040,120,6000,15000,3000,SUP-09,True,A
+SKU-056,Balsamic Vinaigrette Dressing 2L,Food,Ambient & Dry,Dressings,btl,mL,2000.0,0.022,WEEKLY,False,True,5040,GL-2040,180,4000,10000,2000,SUP-09,True,A
+SKU-057,Creamy Mushroom Soup Base 1kg,Food,Ambient & Dry,Dry Mixes,pkt,g,1000.0,0.028,WEEKLY,False,True,5040,GL-2040,365,3000,8000,1000,SUP-09,True,A
+SKU-058,Halal Chicken Stock Powder 1kg,Food,Ambient & Dry,Spices & Seasoning,tin,g,1000.0,0.022,WEEKLY,False,True,5040,GL-2040,365,2000,6000,1000,SUP-08,True,A
+SKU-059,Smoked Paprika & Chili Flakes 1kg,Food,Ambient & Dry,Spices & Seasoning,pkt,g,1000.0,0.038,WEEKLY,False,True,5040,GL-2040,365,1500,4000,1000,SUP-08,True,A
+SKU-060,"Dried Oregano, Sea Salt & Pepper Mix",Food,Ambient & Dry,Spices & Seasoning,pkt,g,1000.0,0.024,WEEKLY,False,True,5040,GL-2040,365,2000,5000,1000,SUP-08,True,A
+SKU-061,Garlic Herb Croutons 1kg,Food,Ambient & Dry,Garnishes,pkt,g,1000.0,0.02,WEEKLY,False,True,5040,GL-2040,120,2000,5000,1000,SUP-09,True,A
+SKU-062,Canned Sweet Corn Kernels 2.5kg,Food,Ambient & Dry,Canned Goods,tin,g,2500.0,0.008,WEEKLY,False,True,5040,GL-2040,365,5000,15000,2500,SUP-09,True,A
+SKU-063,Cola Post-Mix / Cans 320ml,Beverage,Drinks & Coffee,Carbonated,ctn,can,24.0,1.45,WEEKLY,False,True,5050,GL-2050,270,144,360,48,SUP-10,True,A
+SKU-064,Lemon-Lime Soda 320ml,Beverage,Drinks & Coffee,Carbonated,ctn,can,24.0,1.45,WEEKLY,False,True,5050,GL-2050,270,96,240,24,SUP-10,True,A
+SKU-065,Iced Lemon Tea Concentrate 5L,Beverage,Drinks & Coffee,Tea & Coolers,btl,mL,5000.0,0.014,WEEKLY,False,True,5050,GL-2050,180,10000,25000,5000,SUP-10,True,A
+SKU-066,Thai Iced Tea Signature Can 300ml,Beverage,Drinks & Coffee,Tea & Coolers,ctn,can,24.0,2.2,WEEKLY,False,True,5050,GL-2050,240,72,168,24,SUP-10,True,A
+SKU-067,Apple Aloe Vera Juice 350ml,Beverage,Drinks & Coffee,Designer Drinks,ctn,btl,24.0,2.6,WEEKLY,False,True,5050,GL-2050,240,48,120,24,SUP-10,True,A
+SKU-068,Mineral Water 500ml,Beverage,Drinks & Coffee,Bottled Water,ctn,btl,24.0,0.75,WEEKLY,False,True,5050,GL-2050,365,144,360,48,SUP-10,True,A
+SKU-069,Sparkling Mineral Water 330ml,Beverage,Drinks & Coffee,Bottled Water,ctn,btl,24.0,1.85,WEEKLY,False,True,5050,GL-2050,365,48,120,24,SUP-10,True,A
+SKU-070,Fresh Pressed Orange Juice 2L,Beverage,Drinks & Coffee,Juices,btl,mL,2000.0,0.015,DAILY,False,True,5050,GL-2050,7,4000,10000,2000,SUP-11,True,A
+SKU-071,Mango Puree Base 1L,Beverage,Drinks & Coffee,Mocktail Syrups,btl,mL,1000.0,0.022,WEEKLY,False,True,5050,GL-2050,120,3000,8000,1000,SUP-11,True,A
+SKU-072,Passionfruit Syrup 1L,Beverage,Drinks & Coffee,Mocktail Syrups,btl,mL,1000.0,0.024,WEEKLY,False,True,5050,GL-2050,180,3000,8000,1000,SUP-11,True,A
+SKU-073,Arabica Espresso Beans 1kg,Beverage,Drinks & Coffee,Coffee & Tea,bag,g,1000.0,0.068,WEEKLY,False,True,5050,GL-2050,120,3000,8000,1000,SUP-11,True,A
+SKU-074,Teh Tarik Black Tea Dust 1kg,Beverage,Drinks & Coffee,Coffee & Tea,pkt,g,1000.0,0.024,WEEKLY,False,True,5050,GL-2050,240,2000,5000,1000,SUP-11,True,A
+SKU-075,UHT Full Cream Milk 1L,Beverage,Drinks & Coffee,Milk,ctn,mL,12000.0,0.007,WEEKLY,False,True,5050,GL-2050,120,12000,36000,12000,SUP-03,True,A
+SKU-076,Barista Oat Milk 1L,Beverage,Drinks & Coffee,Milk,ctn,mL,12000.0,0.014,WEEKLY,False,True,5050,GL-2050,120,6000,18000,6000,SUP-11,True,A
+SKU-077,Clamshell Kraft Food Box Large,Packaging,Customer Packaging,Meal Boxes,ctn,pc,200.0,0.65,WEEKLY,False,True,5080,GL-2080,730,400,1200,200,SUP-12,True,A
+SKU-078,Clamshell Kraft Food Box Medium,Packaging,Customer Packaging,Meal Boxes,ctn,pc,200.0,0.48,WEEKLY,False,True,5080,GL-2080,730,400,1200,200,SUP-12,True,A
+SKU-079,Quarter/Half Chicken Foil Wraps,Packaging,Customer Packaging,Wraps & Pouches,box,pc,500.0,0.22,WEEKLY,False,True,5080,GL-2080,730,500,1500,500,SUP-12,True,A
+SKU-080,Branded Paper Carry Bag Large,Packaging,Customer Packaging,Carry Bags,ctn,pc,250.0,0.45,WEEKLY,False,True,5080,GL-2080,730,500,1250,250,SUP-12,True,A
+SKU-081,Branded Paper Carry Bag Small,Packaging,Customer Packaging,Carry Bags,ctn,pc,250.0,0.32,WEEKLY,False,True,5080,GL-2080,730,500,1250,250,SUP-12,True,A
+SKU-082,Tamper-Evident Delivery Seals,Packaging,Customer Packaging,Delivery Security,roll,pc,1000.0,0.06,WEEKLY,False,True,5080,GL-2080,730,1000,3000,1000,SUP-12,True,A
+SKU-083,Soup Cups & Lids 12oz,Packaging,Customer Packaging,Cups & Lids,ctn,pc,500.0,0.35,WEEKLY,False,True,5080,GL-2080,730,500,1500,500,SUP-12,True,A
+SKU-084,Sauce Portion Cups & Lids 2oz,Packaging,Customer Packaging,Cups & Lids,ctn,pc,1000.0,0.09,WEEKLY,False,True,5080,GL-2080,730,2000,5000,1000,SUP-12,True,A
+SKU-085,Cold Drink Cups & Dome Lids 16oz,Packaging,Customer Packaging,Cups & Lids,ctn,pc,500.0,0.38,WEEKLY,False,True,5080,GL-2080,730,500,1500,500,SUP-12,True,A
+SKU-086,Biodegradable Paper Straws,Packaging,Customer Packaging,Cutlery & Straws,box,pc,500.0,0.05,WEEKLY,False,True,5080,GL-2080,730,500,1500,500,SUP-12,True,A
+SKU-087,Wooden Cutlery Sets (Fork/Knife/Spoon),Packaging,Customer Packaging,Cutlery & Straws,ctn,set,500.0,0.3,WEEKLY,False,True,5080,GL-2080,730,500,1500,500,SUP-12,True,A
+SKU-088,Branded Serviettes & Wet Wipes,Packaging,Customer Packaging,Napkins & Wipes,ctn,pc,1000.0,0.07,WEEKLY,False,True,5080,GL-2080,730,2000,6000,1000,SUP-12,True,A
+SKU-089,Greaseproof Tray Liners,Packaging,Customer Packaging,Tray Liners,box,sheet,1000.0,0.08,WEEKLY,False,True,5080,GL-2080,730,1000,3000,1000,SUP-13,True,A
+SKU-090,Thermal POS & KDS Chit Paper Rolls,Packaging,Customer Packaging,POS Paper,box,roll,50.0,2.4,WEEKLY,False,False,5080,GL-2080,730,25,75,25,SUP-13,True,A
+SKU-091,Heavy-Duty Grill & Oven Degreaser 5L,Non-Food Ops,Chemicals,Kitchen Chemicals,btl,mL,5000.0,0.018,WEEKLY,False,False,7010,GL-5010,365,5000,15000,5000,SUP-14,True,A
+SKU-092,Food-Safe Surface Sanitiser 5L,Non-Food Ops,Chemicals,Kitchen Chemicals,btl,mL,5000.0,0.014,WEEKLY,False,False,7010,GL-5010,365,5000,15000,5000,SUP-14,True,A
+SKU-093,Dishwashing Liquid Concentrate 10L,Non-Food Ops,Chemicals,Dishwashing,btl,mL,10000.0,0.008,WEEKLY,False,False,7010,GL-5010,365,10000,30000,10000,SUP-14,True,A
+SKU-094,Auto-Dishwasher Rinse Aid 5L,Non-Food Ops,Chemicals,Dishwashing,btl,mL,5000.0,0.02,WEEKLY,False,False,7010,GL-5010,365,5000,15000,5000,SUP-14,True,A
+SKU-095,Floor Degreaser & Disinfectant 5L,Non-Food Ops,Chemicals,Floor & FOH,btl,mL,5000.0,0.01,WEEKLY,False,False,7010,GL-5010,365,10000,25000,5000,SUP-14,True,A
+SKU-096,Glass & Mirror Spray Cleaner 5L,Non-Food Ops,Chemicals,Floor & FOH,btl,mL,5000.0,0.009,WEEKLY,False,False,7010,GL-5010,365,5000,10000,5000,SUP-14,True,A
+SKU-097,Anti-Bacterial Hand Soap 5L,Non-Food Ops,Chemicals,Hygiene,btl,mL,5000.0,0.011,WEEKLY,False,False,7010,GL-5010,365,5000,15000,5000,SUP-14,True,A
+SKU-098,Alcohol Hand Sanitiser Refill 5L,Non-Food Ops,Chemicals,Hygiene,btl,mL,5000.0,0.016,WEEKLY,False,False,7010,GL-5010,365,5000,15000,5000,SUP-14,True,A
+SKU-099,Restroom Descaler & Pine Disinfectant 5L,Non-Food Ops,Chemicals,Restroom,btl,mL,5000.0,0.012,WEEKLY,False,False,7010,GL-5010,365,5000,15000,5000,SUP-14,True,A
+SKU-100,Chlorine Drain & Grease Trap Cleaner 5L,Non-Food Ops,Chemicals,Drain Care,btl,mL,5000.0,0.015,WEEKLY,False,False,7010,GL-5010,365,5000,10000,5000,SUP-14,True,A
+SKU-101,Colour-Coded Microfibre Cloths (Pack 10),Non-Food Ops,Cleaning Equipment,Cloths & Pads,pkt,pc,10.0,2.5,MONTHLY,False,False,7020,GL-5020,730,20,60,10,SUP-15,True,A
+SKU-102,Heavy-Duty Green Scouring Pads (Pack 20),Non-Food Ops,Cleaning Equipment,Cloths & Pads,pkt,pc,20.0,1.4,MONTHLY,False,False,7020,GL-5020,730,20,60,20,SUP-15,True,A
+SKU-103,Stainless Steel Grill Wire Brushes,Non-Food Ops,Cleaning Equipment,Brushes,box,pc,6.0,14.5,MONTHLY,False,False,7020,GL-5020,730,6,18,6,SUP-15,True,A
+SKU-104,Colour-Coded Mop Heads & Handles,Non-Food Ops,Cleaning Equipment,Mops & Brooms,set,pc,1.0,22.0,MONTHLY,False,False,7020,GL-5020,730,4,10,2,SUP-15,True,A
+SKU-105,Heavy-Duty Trash Bags Black 36x48 (Roll 50),Non-Food Ops,Cleaning Equipment,Waste Bags,ctn,pc,200.0,0.42,WEEKLY,False,False,7020,GL-5020,730,200,600,200,SUP-15,True,A
+SKU-106,Disposable Nitrile Prep Gloves (Box 100),Non-Food Ops,Cleaning Equipment,Gloves,box,pair,50.0,0.38,WEEKLY,False,False,7020,GL-5020,730,150,400,50,SUP-15,True,A
+SKU-107,Heavy-Duty Rubber Dishwashing Gloves,Non-Food Ops,Cleaning Equipment,Gloves,pkt,pair,10.0,5.5,MONTHLY,False,False,7020,GL-5020,730,10,30,10,SUP-15,True,A
+SKU-108,Commercial Broom & Dustpan Set,Non-Food Ops,Cleaning Equipment,Mops & Brooms,set,set,1.0,28.0,MONTHLY,False,False,7020,GL-5020,730,2,6,2,SUP-15,True,A
+SKU-109,Heavy-Duty Aluminium Foil Roll 300m,Non-Food Ops,Kitchen Consumables,Foil & Wrap,roll,roll,1.0,42.0,MONTHLY,False,False,7030,GL-5030,730,3,8,2,SUP-16,True,A
+SKU-110,Commercial Cling Film Roll 600m,Non-Food Ops,Kitchen Consumables,Foil & Wrap,roll,roll,1.0,34.0,MONTHLY,False,False,7030,GL-5030,730,3,8,2,SUP-16,True,A
+SKU-111,Baking & Parchment Paper Roll 100m,Non-Food Ops,Kitchen Consumables,Foil & Wrap,roll,roll,1.0,29.0,MONTHLY,False,False,7030,GL-5030,730,2,6,2,SUP-16,True,A
+SKU-112,Day-Dot Shelf-Life Rotation Labels (Roll 1000),Non-Food Ops,Kitchen Consumables,Food Safety Labels,roll,roll,1.0,18.0,MONTHLY,False,False,7030,GL-5030,730,4,10,2,SUP-16,True,A
+SKU-113,Digital Probe Thermometer Sanitising Wipes,Non-Food Ops,Kitchen Consumables,Food Safety Labels,box,pkt,10.0,9.5,MONTHLY,False,False,7030,GL-5030,365,10,25,5,SUP-16,True,A
+SKU-114,Hardwood Charcoal & Grill Briquettes 10kg,Non-Food Ops,Kitchen Consumables,Grill Fuel,bag,kg,10.0,3.2,WEEKLY,False,False,7030,GL-5030,730,60,160,20,SUP-17,True,A
+SKU-115,Branded Crew Polo Shirts (S/M/L/XL),Non-Food Ops,Uniforms & PPE,Uniform Tops,pkt,pc,5.0,32.0,MONTHLY,False,False,7040,GL-5040,1095,5,15,5,SUP-18,True,A
+SKU-116,Manager Button-Down Flame Shirts,Non-Food Ops,Uniforms & PPE,Uniform Tops,pc,pc,1.0,65.0,MONTHLY,True,False,7040,GL-5040,1095,2,6,1,SUP-18,True,A
+SKU-117,Full-Length Flame Kitchen Aprons,Non-Food Ops,Uniforms & PPE,Kitchen Aprons,pkt,pc,5.0,24.0,MONTHLY,False,False,7040,GL-5040,1095,5,15,5,SUP-18,True,A
+SKU-118,Branded Kitchen Caps & Hairnets,Non-Food Ops,Uniforms & PPE,Headgear,pkt,pc,10.0,12.0,MONTHLY,False,False,7040,GL-5040,1095,10,25,10,SUP-18,True,A
+SKU-119,Anti-Slip Kitchen Safety Shoes,Non-Food Ops,Uniforms & PPE,Footwear,pair,pair,1.0,95.0,MONTHLY,True,False,7040,GL-5040,1095,2,6,1,SUP-18,True,A
+SKU-120,Heat-Resistant Flame Grill Oven Mitts,Non-Food Ops,Uniforms & PPE,Safety PPE,pair,pair,1.0,38.0,MONTHLY,False,False,7040,GL-5040,1095,2,6,2,SUP-18,True,A

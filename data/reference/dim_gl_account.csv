@@ -1,0 +1,43 @@
+GLAccountID,GLAccountCode,Level1Section,Level2Group,Level3LineItem,NormalSign,VarianceFavorableDirection,DisplayOrder
+GL-1010,4010,Net Sales,Eat In,Eat In Food & Beverage Sales,1,HIGHER_IS_BETTER,10
+GL-1020,4020,Net Sales,Take Away,Take Away Food & Beverage Sales,1,HIGHER_IS_BETTER,20
+GL-1030,4030,Net Sales,Partner Delivery,Partner Delivery Sales (Grab/Foodpanda),1,HIGHER_IS_BETTER,30
+GL-2010,5010,COGS,COS - Restaurant,COS - Fresh Poultry & Proteins,-1,LOWER_IS_BETTER,40
+GL-2020,5020,COGS,COS - Restaurant,COS - Frozen Sides & Bakery,-1,LOWER_IS_BETTER,50
+GL-2030,5030,COGS,COS - Restaurant,COS - Fresh Produce & Herbs,-1,LOWER_IS_BETTER,60
+GL-2040,5040,COGS,COS - Restaurant,"COS - Ambient, Dry Goods & Sauces",-1,LOWER_IS_BETTER,70
+GL-2050,5050,COGS,COS - Restaurant,COS - Beverages & Bar,-1,LOWER_IS_BETTER,80
+GL-2060,5060,COGS,Distribution costs (COS),Cold-Chain & Warehouse Distribution,-1,LOWER_IS_BETTER,90
+GL-2070,5070,COGS,Rebates (COS),Supplier Volume Rebates (Credit),1,HIGHER_IS_BETTER,100
+GL-2080,5080,COGS,"Condiments, Packaging and Wastage",Takeaway & Delivery Packaging,-1,LOWER_IS_BETTER,110
+GL-2090,5090,COGS,"Condiments, Packaging and Wastage",Recorded Food & Drink Wastage,-1,LOWER_IS_BETTER,120
+GL-2100,5095,COGS,"Condiments, Packaging and Wastage",Stocktake Shrinkage & Variance,-1,LOWER_IS_BETTER,130
+GL-3010,4510,Other Income,Other Income,10% Dine-In Service Charge,1,HIGHER_IS_BETTER,140
+GL-3020,4520,Other Income,Other Income,Bottled Sauce & Retail Merchandise,1,HIGHER_IS_BETTER,150
+GL-4010,6010,Restaurant Labour,Management Labour,Patrao & Assistant Patrao Salaries,-1,LOWER_IS_BETTER,160
+GL-4020,6020,Restaurant Labour,Management Labour,Manager Trainee (MT) Salaries,-1,LOWER_IS_BETTER,170
+GL-4030,6030,Restaurant Labour,Core Team Labour,Full-Time Core Team Regular Wages,-1,LOWER_IS_BETTER,180
+GL-4040,6040,Restaurant Labour,Core Team Labour,Part-Time Core Team Regular Wages,-1,LOWER_IS_BETTER,190
+GL-4050,6050,Restaurant Labour,Core Team Labour,Core Team Overtime (1.5x),-1,LOWER_IS_BETTER,200
+GL-4060,6060,Restaurant Labour,Core Team Labour,"EPF, SOCSO & EIS Statutory Contributions",-1,LOWER_IS_BETTER,210
+GL-5010,7010,Other OPEX,Controllable OPEX,Cleaning Chemicals & Sanitisers,-1,LOWER_IS_BETTER,220
+GL-5020,7020,Other OPEX,Controllable OPEX,Cleaning Equipment & Sanitation Tools,-1,LOWER_IS_BETTER,230
+GL-5030,7030,Other OPEX,Controllable OPEX,Kitchen Consumables & Charcoal,-1,LOWER_IS_BETTER,240
+GL-5040,7040,Other OPEX,Controllable OPEX,Staff Uniforms & Safety PPE,-1,LOWER_IS_BETTER,250
+GL-5050,7050,Other OPEX,Controllable OPEX,Electricity & Chiller Power,-1,LOWER_IS_BETTER,260
+GL-5060,7060,Other OPEX,Controllable OPEX,LPG Cooking Gas & Water,-1,LOWER_IS_BETTER,270
+GL-5070,7070,Other OPEX,Controllable OPEX,Repairs & Preventive Maintenance,-1,LOWER_IS_BETTER,280
+GL-5080,7080,Other OPEX,Controllable OPEX,Local Store Marketing & Promos,-1,LOWER_IS_BETTER,290
+GL-5090,7090,Other OPEX,Controllable OPEX,Partner Delivery Platform Commissions,-1,LOWER_IS_BETTER,300
+GL-5100,7100,Other OPEX,Controllable OPEX,"POS, Wi-Fi & KDS Telecoms",-1,LOWER_IS_BETTER,310
+GL-5110,7110,Other OPEX,Controllable OPEX,"Laundry, Pest Control & Grease Trap",-1,LOWER_IS_BETTER,320
+GL-5120,7120,Other OPEX,Controllable OPEX,Bank & DuitNow QR Merchant Fees,-1,LOWER_IS_BETTER,330
+GL-5130,7130,Other OPEX,Controllable OPEX,Guest Delight & Service Recovery,-1,LOWER_IS_BETTER,340
+GL-5140,7140,Other OPEX,Controllable OPEX,Staff Meals & Welfare,-1,LOWER_IS_BETTER,350
+GL-6010,7510,Other OPEX,Non-Controllable OPEX,Fixed Shop Base Rental,-1,LOWER_IS_BETTER,360
+GL-6020,7520,Other OPEX,Non-Controllable OPEX,Gross Turnover (GTO) & Mall Service Charge,-1,LOWER_IS_BETTER,370
+GL-6030,7530,Other OPEX,Non-Controllable OPEX,Property & Public Liability Insurance,-1,LOWER_IS_BETTER,380
+GL-6040,7540,Other OPEX,Non-Controllable OPEX,JAKIM Halal & Municipal Licenses,-1,LOWER_IS_BETTER,390
+GL-6050,7550,Other OPEX,Non-Controllable OPEX,Music Rights & Franchise Tech Fee,-1,LOWER_IS_BETTER,400
+GL-6060,7560,Other OPEX,Non-Controllable OPEX,Security & Cash-in-Transit,-1,LOWER_IS_BETTER,410
+GL-6070,7570,Other OPEX,Non-Controllable OPEX,Outlet Depreciation Charge (Memo),-1,LOWER_IS_BETTER,420

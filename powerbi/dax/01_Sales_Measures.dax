@@ -1,0 +1,106 @@
+// ============================================================================
+// 01_Sales_Measures.dax — Display Folder: 01. Sales & Intraday Pacing
+// ============================================================================
+
+Net Sales (RM) =
+SUMX (
+    FILTER ( FactSales, FactSales[IsValidOrder] = TRUE () ),
+    FactSales[NetSalesRM]
+)
+
+Gross Sales (RM) =
+SUMX (
+    FILTER ( FactSales, FactSales[IsValidOrder] = TRUE () ),
+    FactSales[GrossSalesRM]
+)
+
+Total Discounts (RM) =
+SUM ( FactSales[DiscountRM] )
+
+Customer Delight Comps (RM) =
+SUM ( FactSales[CompDelightRM] )
+
+Total Refunds (RM) =
+SUM ( FactSales[RefundRM] )
+
+Service Charge Collected (RM) =
+SUM ( FactSales[ServiceChargeRM] )
+
+SST Liability (RM) =
+SUM ( FactSales[SST_RM] )
+
+Transaction Count (TC) =
+CALCULATE (
+    DISTINCTCOUNT ( FactSales[OrderID] ),
+    FactSales[IsValidOrder] = TRUE ()
+)
+
+Guest Covers =
+CALCULATE (
+    SUM ( FactSales[GuestCovers] ),
+    FactSales[IsValidOrder] = TRUE ()
+)
+
+Average Check (AC) =
+DIVIDE ( [Net Sales (RM)], [Transaction Count (TC)], BLANK () )
+
+Member TC =
+CALCULATE (
+    [Transaction Count (TC)],
+    DimCustomer[IsLoyaltyMember] = TRUE ()
+)
+
+Member Sales (RM) =
+CALCULATE (
+    [Net Sales (RM)],
+    DimCustomer[IsLoyaltyMember] = TRUE ()
+)
+
+Member TC % =
+DIVIDE ( [Member TC], [Transaction Count (TC)], BLANK () )
+
+Member AC (RM) =
+DIVIDE ( [Member Sales (RM)], [Member TC], BLANK () )
+
+Full Period Target (RM) =
+SUM ( FactSalesTarget[TargetSalesRM] )
+
+PTD Target (RM) =
+CALCULATE (
+    SUM ( FactSalesTarget[TargetSalesRM] ),
+    DimDate[IsElapsedDate] = TRUE ()
+)
+
+Sales vs PTD Target (RM) =
+IF (
+    ISBLANK ( [Net Sales (RM)] ),
+    BLANK (),
+    [Net Sales (RM)] - [PTD Target (RM)]
+)
+
+Sales vs PTD Target % =
+IF (
+    ISBLANK ( [Net Sales (RM)] ) || [Net Sales (RM)] = 0,
+    BLANK (),
+    DIVIDE ( [Net Sales (RM)] - [PTD Target (RM)], [PTD Target (RM)], BLANK () )
+)
+
+Balance to Go Sales Target (RM) =
+MAX ( 0, [Full Period Target (RM)] - COALESCE ( [Net Sales (RM)], 0 ) )
+
+Historical Avg Sales (RM) =
+SUM ( FactSalesTarget[HistoricalAvgSalesRM] )
+
+Slot Sales % of Day =
+VAR SlotVal = [Net Sales (RM)]
+VAR DayVal =
+    CALCULATE ( [Net Sales (RM)], REMOVEFILTERS ( DimTimeSlot ) )
+RETURN
+DIVIDE ( SlotVal, DayVal, BLANK () )
+
+// Field Parameter: Live Insights Metric Switch
+FP_Sales_Metric = {
+    ("Net Sales (RM)", NAMEOF('FactSales'[Net Sales (RM)]), 0),
+    ("Transaction Count (TC)", NAMEOF('FactSales'[Transaction Count (TC)]), 1),
+    ("Average Check (AC)", NAMEOF('FactSales'[Average Check (AC)]), 2)
+}

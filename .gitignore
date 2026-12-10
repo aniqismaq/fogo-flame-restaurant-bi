@@ -1,0 +1,22 @@
+# Environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Large reproducible database & raw/staging artifacts (rebuild via automation/run_pipeline.py --mode full)
+database/fogo_flame_bi.duckdb
+database/*.wal
+data/raw/*.csv
+data/staging/
+data/processed/powerbi_export/*.csv
+
+# Logs (keep refresh_history.jsonl)
+outputs/logs/*.log
+outputs/logs/cleaning_audit_*.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

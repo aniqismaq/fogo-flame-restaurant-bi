@@ -1,0 +1,46 @@
+MenuItemID,MenuItemName,MenuCategory,SubCategory,SellingPriceRM,StandardFoodCostRM,StandardMarginRM,IsCoreChicken,IsActive
+MNU-01,1/4 Peri-Peri Chicken (Leg/Breast),Peri-Peri Chicken,On the Bone,21.9,5.6612,16.2388,True,True
+MNU-02,1/2 Peri-Peri Chicken,Peri-Peri Chicken,On the Bone,36.9,10.9134,25.9866,True,True
+MNU-03,Full Peri-Peri Flame Chicken,Peri-Peri Chicken,Sharing Chicken,66.9,21.4352,45.4648,True,True
+MNU-04,1/4 Chicken + 1 Regular Side,Peri-Peri Chicken,Combos,27.9,6.429,21.471,True,True
+MNU-05,1/4 Chicken + 2 Regular Sides,Peri-Peri Chicken,Combos,32.9,7.8871,25.0129,True,True
+MNU-06,1/2 Chicken + 2 Regular Sides,Peri-Peri Chicken,Combos,47.9,12.4953,35.4047,True,True
+MNU-07,Flame Chicken Espetada,Peri-Peri Chicken,Specialties,38.9,9.8524,29.0476,True,True
+MNU-08,Butterfly Chicken Breast + 2 Sides,Peri-Peri Chicken,Specialties,35.9,9.1639,26.7361,True,True
+MNU-09,Chicken Cataplana Rice Bowl,Peri-Peri Chicken,Specialties,31.9,7.6972,24.2028,True,True
+MNU-10,Peri-Peri Boneless Thighs (2pcs),Peri-Peri Chicken,Boneless,28.9,7.1355,21.7645,True,True
+MNU-11,Classic Flame Chicken Burger,Burgers & Wraps,Burgers,22.9,5.8919,17.0081,False,True
+MNU-12,Double Cheese Peri Chicken Burger,Burgers & Wraps,Burgers,27.9,6.8934,21.0066,False,True
+MNU-13,Smoky Halal Beef & Halloumi Burger,Burgers & Wraps,Burgers,31.9,9.1281,22.7719,False,True
+MNU-14,Grilled Chicken Pita Pocket,Burgers & Wraps,Pitas,23.9,5.6372,18.2628,False,True
+MNU-15,Peri-Peri Chicken Tortilla Wrap,Burgers & Wraps,Wraps,23.9,5.9625,17.9375,False,True
+MNU-16,Halloumi & Grilled Veg Wrap,Burgers & Wraps,Vegetarian,24.9,7.9218,16.9782,False,True
+MNU-17,Chicken Tenderloin Burger + Fries,Burgers & Wraps,Combos,27.9,6.3752,21.5248,False,True
+MNU-18,Chicken Caesar Wrap + Drink,Burgers & Wraps,Combos,26.9,6.1737,20.7263,False,True
+MNU-19,Full Platter (1 Whole Chicken + 2 Large Sides),Sharing Platters,Platters,84.9,24.3714,60.5286,True,True
+MNU-20,Family Feast Platter (2 Whole Chickens + 4 Sides),Sharing Platters,Platters,159.9,48.1845,111.7155,True,True
+MNU-21,Jumbo Wings & Tenders Platter,Sharing Platters,Platters,74.9,27.3439,47.5561,False,True
+MNU-22,Ramadan Iftar Sharing Platter,Sharing Platters,Seasonal,128.9,36.2624,92.6376,True,True
+MNU-23,Peri-Peri Chicken Wings (5 pcs),Sides & Shareables,Appetizers,18.9,5.7577,13.1423,False,True
+MNU-24,Wing Roulette (10 pcs Mixed Spice),Sides & Shareables,Appetizers,33.9,11.697,22.203,False,True
+MNU-25,Peri-Peri Chicken Livers & Roll,Sides & Shareables,Appetizers,17.9,4.4711,13.4289,False,True
+MNU-26,Spicy Rice Regular,Sides & Shareables,Sides,8.9,1.6896,7.2104,False,True
+MNU-27,Peri-Peri Skin-On Fries Regular,Sides & Shareables,Sides,9.9,1.8209,8.0791,False,True
+MNU-28,Sweet Potato Fries Regular,Sides & Shareables,Sides,12.9,2.5026,10.3974,False,True
+MNU-29,Chargrilled Corn-on-the-Cob,Sides & Shareables,Sides,9.9,3.3632,6.5368,False,True
+MNU-30,Creamy Coleslaw Regular,Sides & Shareables,Sides,8.9,2.0632,6.8368,False,True
+MNU-31,Garlic Bread & Mushroom Soup,Sides & Shareables,Sides,14.9,4.9453,9.9547,False,True
+MNU-32,Mediterranean Grilled Chicken Salad,Salads & Bowls,Salads,24.9,6.0061,18.8939,False,True
+MNU-33,Peri Chicken & Spinach Power Bowl,Salads & Bowls,Bowls,27.9,6.5253,21.3747,False,True
+MNU-34,Grilled Halloumi & Caesar Salad,Salads & Bowls,Salads,23.9,7.0728,16.8272,False,True
+MNU-35,Creamy Peri Pasta Bowl,Salads & Bowls,Bowls,25.9,5.7843,20.1157,False,True
+MNU-36,Bottomless Iced Lemon Tea,Beverages,Cold Drinks,9.9,1.2902,8.6098,False,True
+MNU-37,Cola / Lemon-Lime Chilled Can,Beverages,Cold Drinks,6.9,1.45,5.45,False,True
+MNU-38,Citrus Mango Flame Cooler,Beverages,Mocktails,12.9,2.0321,10.8679,False,True
+MNU-39,Flat White / Iced Latte,Beverages,Hot & Iced Coffee,11.9,2.7153,9.1847,False,True
+MNU-40,Freshly Pressed Orange Juice,Beverages,Juices,11.9,4.2145,7.6855,False,True
+MNU-41,Mineral / Sparkling Water,Beverages,Water,5.9,0.97,4.93,False,True
+MNU-42,Caramel Cheesecake Slice,Desserts,Cakes,15.9,5.944,9.956,False,True
+MNU-43,Chocolate Lava Muffin & Gelato,Desserts,Cakes,16.9,6.6105,10.2895,False,True
+MNU-44,Junior Burger + Fries + Juice,Kids Meals,Kids,18.9,7.0947,11.8053,False,True
+MNU-45,Junior Tenderloins + Rice + Water,Kids Meals,Kids,18.9,3.8952,15.0048,False,True

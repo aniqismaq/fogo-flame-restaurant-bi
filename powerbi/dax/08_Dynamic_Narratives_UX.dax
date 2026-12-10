@@ -1,0 +1,111 @@
+// ============================================================================
+// 08_Dynamic_Narratives_UX.dax — Automated Commentaries, Coaching & Empty-State UX
+// ============================================================================
+
+// 1. Live Sales Prescriptive Coaching Card
+Live Sales Coaching Narrative =
+VAR LiveVal = COALESCE ( [Net Sales (RM)], 0 )
+VAR TgtVal = COALESCE ( [Full Period Target (RM)], 0 )
+VAR PTDTgt = COALESCE ( [PTD Target (RM)], 0 )
+VAR PaceGap = LiveVal - PTDTgt
+VAR RemRM = MAX ( 0, TgtVal - LiveVal )
+VAR LiveAC = COALESCE ( [Average Check (AC)], 78 )
+VAR RemTC = ROUNDUP ( DIVIDE ( RemRM, LiveAC, 0 ), 0 )
+RETURN
+IF (
+    TgtVal = 0,
+    "No active sales target configured for current selection.",
+    IF ( PaceGap >= 0, "Ahead of PTD pace by RM ", "Behind PTD pace by RM " )
+        & FORMAT ( ABS ( PaceGap ), "#,##0" )
+        & ". Need RM " & FORMAT ( RemRM, "#,##0" )
+        & " (" & FORMAT ( RemTC, "#,##0" ) & " TC) to hit full target."
+)
+
+// 2. HWI4Y NPS Target Tracker Narrative
+NPS Target Tracker Narrative =
+VAR CurNPS = [NPS %]
+VAR Needed = [Promoters Needed for 60% Target]
+RETURN
+IF (
+    ISBLANK ( CurNPS ),
+    "No Survey Activity in Selection",
+    IF (
+        CurNPS >= 60,
+        "On Target! Current NPS is " & FORMAT ( CurNPS, "0.0" ) & "% (Target: 60.0%).",
+        "Almost There! Get " & FORMAT ( Needed, "#,##0" ) & " more Promoters to reach the 60% NPS Target!"
+    )
+)
+
+// 3. Dynamic P&L Variance Commentary Generator (Reusable per Section)
+PNL Net Sales vs Bud Commentary =
+VAR Act = [PNL Net Sales (RM)]
+VAR Bud = [PNL Net Sales Budget (RM)]
+VAR Fav = Act - Bud
+VAR TopDrivers =
+    CONCATENATEX (
+        TOPN (
+            2,
+            FILTER ( VALUES ( DimGLAccount[Level3LineItem] ), [PNL Actual (RM)] <> 0 || [PNL Budget (RM)] <> 0 ),
+            ABS ( [PNL Favorable Variance vs Budget (RM)] ),
+            DESC
+        ),
+        DimGLAccount[Level3LineItem] & " (" & FORMAT ( [PNL Favorable Variance vs Budget (RM)] / 1000, "+#,##0.0K;-#,##0.0K;0.0K" ) & ")",
+        ", "
+    )
+RETURN
+"Net Sales: RM " & FORMAT ( Act / 1000, "#,##0.0K" )
+    & " vs Bud RM " & FORMAT ( Bud / 1000, "#,##0.0K" )
+    & " (" & FORMAT ( Fav / 1000, "+#,##0.0K;-#,##0.0K;0.0K" ) & "). Key drivers: " & TopDrivers
+
+PNL COGS vs Bud Commentary =
+VAR Act = [PNL Total COGS (RM)]
+VAR Bud = [PNL Total COGS Budget (RM)]
+VAR Fav = Bud - Act
+VAR TopDrivers =
+    CONCATENATEX (
+        TOPN (
+            2,
+            FILTER ( VALUES ( DimGLAccount[Level3LineItem] ), CALCULATE ( MAX ( DimGLAccount[Level1Section] ) ) = "COGS" ),
+            ABS ( [PNL Favorable Variance vs Budget (RM)] ),
+            DESC
+        ),
+        DimGLAccount[Level3LineItem] & " (" & FORMAT ( [PNL Favorable Variance vs Budget (RM)] / 1000, "+#,##0.0K;-#,##0.0K;0.0K" ) & ")",
+        ", "
+    )
+RETURN
+"COGS: RM " & FORMAT ( Act / 1000, "#,##0.0K" )
+    & " vs Bud RM " & FORMAT ( Bud / 1000, "#,##0.0K" )
+    & " (" & FORMAT ( Fav / 1000, "+#,##0.0K;-#,##0.0K;0.0K" ) & " fav). Drivers: " & TopDrivers
+
+PNL Labour vs Bud Commentary =
+VAR Act = [PNL Restaurant Labour (RM)]
+VAR Bud = CALCULATE ( [PNL Budget (RM)], DimGLAccount[Level1Section] = "Restaurant Labour" )
+VAR Fav = Bud - Act
+RETURN
+"Restaurant Labour: RM " & FORMAT ( Act / 1000, "#,##0.0K" )
+    & " vs Bud RM " & FORMAT ( Bud / 1000, "#,##0.0K" )
+    & " (" & FORMAT ( Fav / 1000, "+#,##0.0K;-#,##0.0K;0.0K" ) & " fav)."
+
+PNL Controllable OPEX Commentary =
+VAR Act = [PNL Controllable OPEX (RM)]
+VAR Bud = CALCULATE ( [PNL Budget (RM)], DimGLAccount[Level2Group] = "Controllable OPEX" )
+VAR Fav = Bud - Act
+RETURN
+"Controllable OPEX: RM " & FORMAT ( Act / 1000, "#,##0.0K" )
+    & " vs Bud RM " & FORMAT ( Bud / 1000, "#,##0.0K" )
+    & " (" & FORMAT ( Fav / 1000, "+#,##0.0K;-#,##0.0K;0.0K" ) & " fav)."
+
+PNL NonControllable OPEX Commentary =
+VAR Act = [PNL Non-Controllable OPEX (RM)]
+VAR Bud = CALCULATE ( [PNL Budget (RM)], DimGLAccount[Level2Group] = "Non-Controllable OPEX" )
+VAR Fav = Bud - Act
+RETURN
+"Non-Controllable OPEX: RM " & FORMAT ( Act / 1000, "#,##0.0K" )
+    & " vs Bud RM " & FORMAT ( Bud / 1000, "#,##0.0K" )
+    & " (" & FORMAT ( Fav / 1000, "+#,##0.0K;-#,##0.0K;0.0K" ) & " fav)."
+
+// IMP-02 & IMP-04 Safe Formatter
+Safe Sales Variance % Display =
+VAR Pct = [Sales vs PTD Target %]
+RETURN
+IF ( ISBLANK ( Pct ), "Pending", FORMAT ( Pct, "+0.0%;-0.0%;0.0%" ) )

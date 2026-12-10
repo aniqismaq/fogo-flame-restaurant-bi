@@ -1,0 +1,39 @@
+// ============================================================================
+// 04_Production_Forecast_Measures.dax
+// ============================================================================
+
+Original Sales Forecast (RM) = SUM ( FactSalesForecast[OriginalForecastRM] )
+Manager Sales Forecast (RM) = SUM ( FactSalesForecast[ManagerForecastRM] )
+Final Sales Forecast (RM) = SUM ( FactSalesForecast[FinalForecastRM] )
+
+Forecast vs Target Variance (RM) =
+[Manager Sales Forecast (RM)] - SUM ( FactSalesForecast[TargetSalesRM] )
+
+Forecast vs Target Variance % =
+DIVIDE ( [Forecast vs Target Variance (RM)], SUM ( FactSalesForecast[TargetSalesRM] ), BLANK () )
+
+Original Forecast WAPE % =
+VAR AbsErr =
+    SUMX (
+        SUMMARIZE ( FactSalesForecast, DimDate[DateKey], DimCasa[CasaID] ),
+        ABS ( [Net Sales (RM)] - [Original Sales Forecast (RM)] )
+    )
+RETURN
+DIVIDE ( AbsErr, [Net Sales (RM)], BLANK () ) * 100
+
+Manager Forecast WAPE % =
+VAR AbsErr =
+    SUMX (
+        SUMMARIZE ( FactSalesForecast, DimDate[DateKey], DimCasa[CasaID] ),
+        ABS ( [Net Sales (RM)] - [Manager Sales Forecast (RM)] )
+    )
+RETURN
+DIVIDE ( AbsErr, [Net Sales (RM)], BLANK () ) * 100
+
+Forecast Value Added (FVA pp) =
+[Original Forecast WAPE %] - [Manager Forecast WAPE %]
+
+Planned Prep Qty = SUM ( FactProduction[PlannedQty] )
+Actual Prepped Qty = SUM ( FactProduction[ActualPreppedQty] )
+Production Waste Qty = SUM ( FactProduction[ProductionWasteQty] )
+Production Variance Qty = SUM ( FactProduction[ProductionVarianceQty] )

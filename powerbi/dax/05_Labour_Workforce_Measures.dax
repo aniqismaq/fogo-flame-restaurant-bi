@@ -1,0 +1,48 @@
+// ============================================================================
+// 05_Labour_Workforce_Measures.dax — TPLH (*Core Team only), SPLH, FT Ideal
+// ============================================================================
+
+Staff HC = SUM ( FactLabourHours[StaffHC] )
+
+Planned Regular Hours = SUM ( FactLabourHours[PlannedRegularHrs] )
+Planned OT Hours = SUM ( FactLabourHours[PlannedOTHrs] )
+Planned Total Hours = [Planned Regular Hours] + [Planned OT Hours]
+
+Actual Regular Hours = SUM ( FactLabourHours[ActualRegularHrs] )
+Actual OT Hours = SUM ( FactLabourHours[ActualOTHrs] )
+Actual Total Hours = [Actual Regular Hours] + [Actual OT Hours]
+
+Hours Diff = [Actual Total Hours] - [Planned Total Hours]
+
+Core Team Actual Hours =
+CALCULATE (
+    [Actual Total Hours],
+    DimEmployeePosition[LabourGroup] = "Core Team"
+)
+
+Actual Labour Cost (RM) = SUM ( FactLabourHours[ActualLabourCostRM] )
+
+Labour Cost % of Net Sales =
+DIVIDE ( [Actual Labour Cost (RM)], [Net Sales (RM)], BLANK () ) * 100
+
+// ASM-05: TPLH strictly uses Core Team Hours only
+TPLH (*Core Team only) =
+DIVIDE ( [Transaction Count (TC)], [Core Team Actual Hours], BLANK () )
+
+SPLH (RM/Hr) =
+DIVIDE ( [Net Sales (RM)], [Actual Total Hours], BLANK () )
+
+// Peer Tier Benchmark removing Casa filter while preserving OutletTier
+Tier Peer Avg TPLH =
+CALCULATE (
+    [TPLH (*Core Team only)],
+    REMOVEFILTERS ( DimCasa[CasaName], DimCasa[CasaID] ),
+    VALUES ( DimCasa[OutletTier] )
+)
+
+Actual FT Headcount =
+CALCULATE (
+    DISTINCTCOUNT ( DimEmployee[EmployeeID] ),
+    DimEmployee[EmploymentType] = "FT",
+    DimEmployee[Status] = "Active"
+)

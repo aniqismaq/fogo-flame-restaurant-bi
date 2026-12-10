@@ -1,0 +1,14 @@
+# Functional Requirements Specification (12 Integrated Modules)
+
+1. **Executive Outlet Scorecard (`Casa Snapshot`)**: `Yesterday`, `Last Week`, and `Dynamic` views across Commercial, Brand, and People pillars, Patrao tenure, Weekly Incentive tracker, Tier peer benchmarking, `FT Ideal vs Actual`, and `Plan vs Actual Hours`.
+2. **Sales & Intraday Pacing (`Sales Overview`)**: 30-min live intraday sales vs target & historical average, prescriptive remaining RM & TC coaching, channel mix, `Member TC%`, `PTD Target` vs `Full Period Target` (`IMP-03`), and Malaysian holiday/festival slicers.
+3. **Sales Forecasting & Manager Override (`Sales Forecast`)**: Statistical/ML daily forecast (`Original Forecast`), Tuesday cutoff manager override log (`Manager Forecast`, `AdjReason`, `Remarks`), Special Days matrix, and `Historical Ref.` WAPE & `FVA` analytics.
+4. **Kitchen Production Planning (`Production Planning`)**: Forecast-driven Whole Chicken hourly cook schedule (`Time In = Demand Hour - 1 hr`) + 4 prep station matrices (`Combi`, `Core`, `Other`, `Thawing`) + `Item Mapping` (`IMP-06`).
+5. **Management P&L (`PNL`)**: `Periodic`, `YTD`, `P1–P13`, and `Casas View` in `'K`, `Balance to Go`, `IMP-01` sign-aware variances, and automated 5-card variance commentary engine.
+6. **Inventory & Shrinkage (`Inventory Detailed`)**: Semi-additive Opening/Closing + flow reconciliation (`Opening + Receive - Return + NetTransfer - Usage - Waste = SysClosing`), `Quantity`/`Cost` toggle, 3-level hierarchy, `Shrinkage%`, `DOH`, `Turnover`, and negative/expiry exception flags.
+7. **Full-Restaurant Inventory Master (`Inventory Master`)**: 120 SKUs across all 10 categories (Fresh Proteins, Frozen, Fresh Produce, Ambient & Dry, Beverages, Packaging, Chemicals, Cleaning Equipment, Kitchen Consumables, Uniforms & PPE) with separated `FactItemUnitCost` (`IMP-05`).
+8. **Recipe & Food Cost Analytics**: Multi-level `DimRecipeBOM`, Menu Engineering (`Star`/`Plowhorse`/`Puzzle`/`Dog`), and Theoretical vs Actual Food Cost variance.
+9. **Purchasing & Supplier Management**: `FactPurchases` (PO), `FactGoodsReceived` (GRN), lead time, `OTIF %`, and `Purchase Price Variance (PPV)`.
+10. **Workforce & Labour Analytics**: Planned vs Actual Regular/OT hours, `Hours Diff`, `Casa Mgmt` vs `Core Team`, `TPLH (*Core Team only)`, `SPLH`, `Labour Cost %`, and `FT Ideal vs Actual`.
+11. **Campaign & Loyalty Analytics (`Campaign Tracker`)**: Sub-campaign `Qty`, `Amt`, `UPT`, `vs Target %`, `Balance To Go %`, `Avg Qty/Day/Casa`, and Loyalty `Member TC%` / `Member AC`.
+12. **Customer VoC (`HWI4Y`) & Data Quality Control Tower**: `NPS`, Top-Box Rating-5 Quality (`**Rating 5 only`), `Promoters Needed`, complaint breakdown per 1,000 `Guest Covers` (`IMP-08`), verbatim search, plus `Data Quality Scorecard`, `Exception Register`, and `Reconciliation Report`.

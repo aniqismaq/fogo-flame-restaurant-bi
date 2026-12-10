@@ -1,0 +1,4 @@
+ChannelID,ChannelCode,ChannelName,ServiceChargeEligible,CommissionRatePct
+1,EAT_IN,Eat In,True,0.0
+2,TAKE_AWAY,Take Away,False,0.0
+3,DELIVERY,Partner Delivery,False,22.0

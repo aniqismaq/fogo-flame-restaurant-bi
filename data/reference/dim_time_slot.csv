@@ -1,0 +1,27 @@
+TimeSlotKey,StartTime,EndTime,HourLabel,HourNum,Daypart2,Daypart3,FeedbackDaypart
+1,09:00,09:30,09:00 AM,9,Lunch,AM,10am-3pm
+2,09:30,10:00,09:00 AM,9,Lunch,AM,10am-3pm
+3,10:00,10:30,10:00 AM,10,Lunch,AM,10am-3pm
+4,10:30,11:00,10:00 AM,10,Lunch,AM,10am-3pm
+5,11:00,11:30,11:00 AM,11,Lunch,AM,10am-3pm
+6,11:30,12:00,11:00 AM,11,Lunch,AM,10am-3pm
+7,12:00,12:30,12:00 PM,12,Lunch,Noon,10am-3pm
+8,12:30,13:00,12:00 PM,12,Lunch,Noon,10am-3pm
+9,13:00,13:30,01:00 PM,13,Lunch,Noon,10am-3pm
+10,13:30,14:00,01:00 PM,13,Lunch,Noon,10am-3pm
+11,14:00,14:30,02:00 PM,14,Lunch,Noon,10am-3pm
+12,14:30,15:00,02:00 PM,14,Lunch,Noon,10am-3pm
+13,15:00,15:30,03:00 PM,15,Lunch,Noon,3pm-6pm
+14,15:30,16:00,03:00 PM,15,Lunch,Noon,3pm-6pm
+15,16:00,16:30,04:00 PM,16,Dinner,Noon,3pm-6pm
+16,16:30,17:00,04:00 PM,16,Dinner,Noon,3pm-6pm
+17,17:00,17:30,05:00 PM,17,Dinner,PM,3pm-6pm
+18,17:30,18:00,05:00 PM,17,Dinner,PM,3pm-6pm
+19,18:00,18:30,06:00 PM,18,Dinner,PM,6pm-10pm
+20,18:30,19:00,06:00 PM,18,Dinner,PM,6pm-10pm
+21,19:00,19:30,07:00 PM,19,Dinner,PM,6pm-10pm
+22,19:30,20:00,07:00 PM,19,Dinner,PM,6pm-10pm
+23,20:00,20:30,08:00 PM,20,Dinner,PM,6pm-10pm
+24,20:30,21:00,08:00 PM,20,Dinner,PM,6pm-10pm
+25,21:00,21:30,09:00 PM,21,Dinner,PM,6pm-10pm
+26,21:30,22:00,09:00 PM,21,Dinner,PM,6pm-10pm

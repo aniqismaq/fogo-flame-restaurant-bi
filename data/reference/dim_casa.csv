@@ -1,0 +1,7 @@
+CasaID,CasaName,Region,RSMName,BMName,OutletTier,LocationType,State,PatraoName,PatraoTenureYears,SeatingCapacity,OpenDate,WeeklyIncentiveTargetRM,IsActive
+SWP,Sunway Pyramid,Central South,Faridzul Hakim,Mei Ling Tan,Tier 1,High-Traffic Destination Mall,Selangor,Hafizuddin Razak,4.2,148,2020-06-15,78000.0,True
+MVG,Mid Valley Gardens,Central South,Faridzul Hakim,Mei Ling Tan,Tier 1,Premier City Mall,Kuala Lumpur,Kavitha Subramaniam,5.1,156,2019-11-01,82000.0,True
+BTG,Bukit Tinggi,Central North,Nadia Sofea,Arvind Kumar,Tier 2,Mall Anchor,Selangor,Daniel Wong,2.8,118,2021-08-20,56000.0,True
+CIC,Central i-City,Central North,Nadia Sofea,Arvind Kumar,Tier 2,Mall Flagship,Selangor,Siti Nurhaliza Aziz,3.4,124,2021-03-10,59000.0,True
+CLF,Coalfields,Central North,Nadia Sofea,Jason Lim,Tier 3,Suburban Retail Park,Selangor,Amirul Mukminin,1.4,92,2024-01-12,38000.0,True
+SBJ,Subang Jaya SS15,Central South,Faridzul Hakim,Jason Lim,Tier 3,High-Street / University Hub,Selangor,Priya Nair,2.1,96,2023-05-05,42000.0,True

@@ -1,0 +1,244 @@
+schema_rules:
+  raw_pos_sales:
+    required_columns:
+      - OrderID
+      - OrderDate
+      - SlotTime
+      - CasaCode
+      - ChannelRaw
+      - CustomerID
+      - EmployeeID
+      - CampaignID
+      - PaymentMethod
+      - GrossSalesRM
+      - DiscountRM
+      - CompDelightRM
+      - RefundRM
+      - NetSalesRM
+      - ServiceChargeRM
+      - SST_RM
+      - GuestCovers
+      - IsVoided
+    primary_key: ["OrderID"]
+    date_columns: ["OrderDate"]
+    numeric_bounds:
+      GrossSalesRM: {min: 0.0, max: 5000.0}
+      NetSalesRM: {min: 0.0, max: 5000.0}
+      DiscountRM: {min: 0.0, max: 2000.0}
+      RefundRM: {min: 0.0, max: 5000.0}
+      GuestCovers: {min: 1, max: 50}
+
+  raw_pos_line_items:
+    required_columns:
+      - OrderLineID
+      - OrderID
+      - OrderDate
+      - CasaCode
+      - ChannelRaw
+      - MenuItemID
+      - CampaignID
+      - Quantity
+      - UnitPriceRM
+      - LineDiscountRM
+      - LineNetSalesRM
+    primary_key: ["OrderLineID"]
+    date_columns: ["OrderDate"]
+    numeric_bounds:
+      Quantity: {min: 1, max: 100}
+      UnitPriceRM: {min: 0.01, max: 1000.0}
+      LineNetSalesRM: {min: 0.0, max: 5000.0}
+
+  raw_purchases:
+    required_columns:
+      - PO_LineID
+      - PO_Number
+      - PO_Date
+      - ExpectedDate
+      - CasaCode
+      - SupplierID
+      - SKU_ID
+      - OrderedQty
+      - PurchaseUOM
+      - ContractUnitCostRM
+      - OrderedAmountRM
+      - POStatus
+    primary_key: ["PO_LineID"]
+    date_columns: ["PO_Date", "ExpectedDate"]
+    numeric_bounds:
+      OrderedQty: {min: 0.01, max: 10000.0}
+      ContractUnitCostRM: {min: 0.01, max: 5000.0}
+
+  raw_goods_received:
+    required_columns:
+      - GRN_LineID
+      - GRN_Number
+      - GRN_Date
+      - PO_LineID
+      - CasaCode
+      - SupplierID
+      - SKU_ID
+      - ReceivedQty
+      - RecipeUOM
+      - ActualUnitCostRM
+      - ReceivedAmountRM
+      - DeliveryLeadTimeDays
+      - IsOnTime
+      - IsInFull
+    primary_key: ["GRN_LineID"]
+    date_columns: ["GRN_Date"]
+    numeric_bounds:
+      ReceivedQty: {min: 0.01, max: 500000.0}
+      ActualUnitCostRM: {min: 0.001, max: 5000.0}
+
+  raw_inventory_movements:
+    required_columns:
+      - MovementID
+      - MovementDate
+      - CasaCode
+      - SKU_ID
+      - MovementType
+      - QuantityRecipeUOM
+      - RecipeUOM
+      - UnitCostRM
+      - AmountRM
+      - ReferenceDocID
+      - WasteReason
+    primary_key: ["MovementID"]
+    date_columns: ["MovementDate"]
+    allowed_movement_types:
+      - RECEIVE
+      - RETURN
+      - TRANSFER_IN
+      - TRANSFER_OUT
+      - USAGE_THEORETICAL
+      - WASTE
+      - ADJUSTMENT
+
+  raw_inventory_daily_snapshot:
+    required_columns:
+      - SnapshotDate
+      - CasaCode
+      - SKU_ID
+      - OpeningQty
+      - ReceiveQty
+      - ReturnQty
+      - NetTransferQty
+      - TheoreticalUsageQty
+      - WasteQty
+      - SysClosingQty
+      - ActualClosingQty
+      - UnitCostRM
+      - DaysUntilExpiry
+    primary_key: ["SnapshotDate", "CasaCode", "SKU_ID"]
+    date_columns: ["SnapshotDate"]
+
+  raw_production:
+    required_columns:
+      - ProductionDate
+      - CasaCode
+      - PrepItemID
+      - Daypart
+      - PlannedQty
+      - ActualPreppedQty
+      - ConsumedQty
+      - CarryOverQty
+      - ProductionWasteQty
+    primary_key: ["ProductionDate", "CasaCode", "PrepItemID", "Daypart"]
+    date_columns: ["ProductionDate"]
+
+  raw_labour_hours:
+    required_columns:
+      - ShiftDate
+      - CasaCode
+      - PositionID
+      - EmploymentType
+      - StaffHC
+      - PlannedRegularHrs
+      - PlannedOTHrs
+      - ActualRegularHrs
+      - ActualOTHrs
+      - ActualLabourCostRM
+    primary_key: ["ShiftDate", "CasaCode", "PositionID", "EmploymentType"]
+    date_columns: ["ShiftDate"]
+
+  raw_pnl:
+    required_columns:
+      - JournalBatchID
+      - FiscalYear
+      - FiscalPeriod
+      - CasaCode
+      - GLAccountID
+      - ActualRM
+      - BudgetRM
+      - PriorYearRM
+      - FullYearBudgetRM
+      - IsBalanced
+    primary_key: ["FiscalYear", "FiscalPeriod", "CasaCode", "GLAccountID"]
+
+  raw_customer_feedback:
+    required_columns:
+      - FeedbackID
+      - FeedbackDate
+      - SlotTime
+      - CasaCode
+      - FeedbackCategoryID
+      - Source
+      - NPS_Score
+      - ServiceRating
+      - FoodRating
+      - FeedbackSentiment
+      - CommentText
+      - ImprovementText
+    primary_key: ["FeedbackID"]
+    date_columns: ["FeedbackDate"]
+    numeric_bounds:
+      NPS_Score: {min: 0, max: 10}
+      ServiceRating: {min: 1, max: 5}
+      FoodRating: {min: 1, max: 5}
+
+  raw_campaign_targets:
+    required_columns:
+      - TargetDate
+      - CasaCode
+      - CampaignID
+      - TargetQty
+      - TargetUPT
+      - ActualQty
+      - ActualAmtRM
+      - IsLiveToday
+    primary_key: ["TargetDate", "CasaCode", "CampaignID"]
+    date_columns: ["TargetDate"]
+
+  raw_sales_targets:
+    required_columns:
+      - TargetDate
+      - SlotTime
+      - CasaCode
+      - ChannelRaw
+      - TargetSalesRM
+      - TargetTC
+      - HistoricalAvgSalesRM
+    primary_key: ["TargetDate", "SlotTime", "CasaCode", "ChannelRaw"]
+    date_columns: ["TargetDate"]
+
+  raw_manager_forecast_overrides:
+    required_columns:
+      - ForecastDate
+      - CasaCode
+      - OriginalForecastRM
+      - ManagerForecastRM
+      - TargetSalesRM
+      - AdjReason
+      - Remarks
+      - SubmittedBy
+      - SubmittedTimestamp
+      - IsOnTimeTuesdaySubmission
+    primary_key: ["ForecastDate", "CasaCode"]
+    date_columns: ["ForecastDate"]
+
+master_integrity_rules:
+  unique_sku_id: true
+  unique_prep_display_name: true
+  allowed_uom_set: ["g", "kg", "mL", "L", "pc", "pkt", "box", "ctn", "case", "btl", "can", "tin", "roll", "set", "pair", "bag", "tub", "sheet", "portion", "batch"]
+  forbid_negative_non_return_qty: true
+  require_balanced_pnl_batch: true

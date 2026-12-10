@@ -1,0 +1,173 @@
+{
+  "defects": [
+    {
+      "domain": "raw_pos_sales",
+      "defect_type": "Dirty Casa aliases",
+      "rule_id": "STD_CASA",
+      "injected_count": 60,
+      "expected_action": "AUTO_REPAIR",
+      "notes": "Mapped AEON BKT TINGGI / bukit tinggi -> BTG"
+    },
+    {
+      "domain": "raw_pos_sales",
+      "defect_type": "Dirty Casa alias SWP",
+      "rule_id": "STD_CASA",
+      "injected_count": 30,
+      "expected_action": "AUTO_REPAIR",
+      "notes": "Mapped SUNWAY PYRAMID -> SWP"
+    },
+    {
+      "domain": "raw_pos_sales",
+      "defect_type": "Inconsistent channel aliases",
+      "rule_id": "STD_CHANNEL",
+      "injected_count": 100,
+      "expected_action": "AUTO_REPAIR",
+      "notes": "Take Out -> Take Away; Partner Sales / Delivery -> Partner Delivery"
+    },
+    {
+      "domain": "raw_pos_sales",
+      "defect_type": "Mixed valid date formats (DD/MM/YYYY & DD-Mon-YY)",
+      "rule_id": "STD_DATE",
+      "injected_count": 80,
+      "expected_action": "AUTO_REPAIR",
+      "notes": "Parsed and standardized to YYYY-MM-DD"
+    },
+    {
+      "domain": "raw_pos_sales",
+      "defect_type": "Null/blank CustomerID",
+      "rule_id": "IMPUTE_WALKIN",
+      "injected_count": 25,
+      "expected_action": "AUTO_REPAIR",
+      "notes": "Imputed blank CustomerID to WALKIN"
+    },
+    {
+      "domain": "raw_pos_sales",
+      "defect_type": "Duplicate POS OrderID rows",
+      "rule_id": "DQ_DUP_PK",
+      "injected_count": 120,
+      "expected_action": "REJECT",
+      "notes": "Exact duplicate OrderIDs quarantined"
+    },
+    {
+      "domain": "raw_pos_sales",
+      "defect_type": "Invalid calendar date (2026-02-30)",
+      "rule_id": "DQ_INVALID_DATE",
+      "injected_count": 12,
+      "expected_action": "REJECT",
+      "notes": "Invalid dates quarantined"
+    },
+    {
+      "domain": "raw_pos_sales",
+      "defect_type": "Extreme POS outlier RM 99,999",
+      "rule_id": "DQ_OUTLIER_BOUNDS",
+      "injected_count": 5,
+      "expected_action": "REJECT",
+      "notes": "Outliers > RM 5,000 quarantined"
+    },
+    {
+      "domain": "raw_pos_sales",
+      "defect_type": "Negative NetSalesRM",
+      "rule_id": "DQ_OUTLIER_BOUNDS",
+      "injected_count": 6,
+      "expected_action": "REJECT",
+      "notes": "Negative net sales quarantined"
+    },
+    {
+      "domain": "raw_pos_sales",
+      "defect_type": "Orphan EmployeeID FK",
+      "rule_id": "DQ_FK_EMPLOYEE",
+      "injected_count": 4,
+      "expected_action": "REJECT",
+      "notes": "Unmapped EmployeeID quarantined"
+    },
+    {
+      "domain": "raw_pos_line_items",
+      "defect_type": "Negative UnitPriceRM",
+      "rule_id": "DQ_OUTLIER_BOUNDS",
+      "injected_count": 8,
+      "expected_action": "REJECT",
+      "notes": "Negative unit prices quarantined"
+    },
+    {
+      "domain": "raw_pos_line_items",
+      "defect_type": "Orphan MenuItemID",
+      "rule_id": "DQ_FK_MENU",
+      "injected_count": 5,
+      "expected_action": "REJECT",
+      "notes": "Unknown MenuItemID quarantined"
+    },
+    {
+      "domain": "raw_purchases",
+      "defect_type": "Duplicate PO_LineID",
+      "rule_id": "DQ_DUP_PK",
+      "injected_count": 15,
+      "expected_action": "REJECT",
+      "notes": "Duplicate PO lines quarantined"
+    },
+    {
+      "domain": "raw_purchases",
+      "defect_type": "Missing SupplierID",
+      "rule_id": "DQ_FK_SUPPLIER",
+      "injected_count": 5,
+      "expected_action": "REJECT",
+      "notes": "Blank SupplierID quarantined"
+    },
+    {
+      "domain": "raw_inventory_movements",
+      "defect_type": "UOM alias mismatch (gm / Gram)",
+      "rule_id": "STD_UOM",
+      "injected_count": 40,
+      "expected_action": "AUTO_REPAIR",
+      "notes": "Standardized gm/Gram -> g"
+    },
+    {
+      "domain": "raw_inventory_movements",
+      "defect_type": "Orphan SKU_ID (SKU-9999)",
+      "rule_id": "DQ_FK_SKU",
+      "injected_count": 6,
+      "expected_action": "REJECT",
+      "notes": "Unmapped SKU_ID quarantined"
+    },
+    {
+      "domain": "raw_inventory_movements",
+      "defect_type": "Invalid RecipeUOM",
+      "rule_id": "DQ_INVALID_UOM",
+      "injected_count": 4,
+      "expected_action": "REJECT",
+      "notes": "Unrecognized UOM quarantined"
+    },
+    {
+      "domain": "raw_inventory_movements",
+      "defect_type": "Negative Qty on non-return RECEIVE",
+      "rule_id": "DQ_NEG_NON_RETURN",
+      "injected_count": 5,
+      "expected_action": "REJECT",
+      "notes": "Negative RECEIVE qty quarantined"
+    },
+    {
+      "domain": "raw_pnl",
+      "defect_type": "Unbalanced GL Journal Batch",
+      "rule_id": "DQ_UNBALANCED_PNL",
+      "injected_count": 3,
+      "expected_action": "REJECT",
+      "notes": "Unbalanced GL batch quarantined"
+    },
+    {
+      "domain": "raw_inventory_daily_snapshot",
+      "defect_type": "Unlogged outbound transfer causing negative SysClosing",
+      "rule_id": "OP_NEG_STOCK",
+      "injected_count": 1,
+      "expected_action": "EXCEPTION_FLAG",
+      "notes": "BTG SKU-004 negative SysClosing in FY2027 P10 flagged in Exception Register"
+    },
+    {
+      "domain": "raw_production",
+      "defect_type": "Missing production shift logs (2 shifts)",
+      "rule_id": "OP_MISSING_SHIFT",
+      "injected_count": 2,
+      "expected_action": "EXCEPTION_FLAG",
+      "notes": "CLF 2026-11-14 & SBJ 2026-11-22 missing production rows flagged in DQ Scorecard"
+    }
+  ],
+  "total_expected_quarantined_rows": 198
+}

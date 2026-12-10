@@ -1,0 +1,36 @@
+PrepItemID,PrepCode,DisplayName,PrepStation,PrepUOM,ShelfLifeLabel,CanCarryOver,MOQ,PrepMultiplier,PrepMultiplierRemarks,LinkedSKU_ID
+PREP-01,WC-MAR,Whole Chicken Marinated (Birds),Core,pc,Cold Hold - 48 hrs,True,10.0,1.05,5% grill trim buffer,SKU-001
+PREP-02,CH-QTR,Quarter Chicken Portion (Tray),Combi,tray,Warmer - 4 hours,False,2.0,1.0,1 tray = 8 qtrs,SKU-001
+PREP-03,CH-ESP,Chicken Espetada Skewers (Portion),Core,pc,Cold Hold - EOD*,False,6.0,1.02,Skewer threading yield,SKU-002
+PREP-04,CH-FIL,Grilled Breast Fillet Portions,Core,pc,Cold Hold - EOD*,False,8.0,1.02,Butterflied 160g cuts,SKU-003
+PREP-05,CH-WNG,Peri-Peri Wing Roulette Batches,Combi,batch,Warmer - 3 hours,False,1.0,1.0,1 batch = 20 wings,SKU-004
+PREP-06,CH-LVR,Chicken Livers Cleaned (Batch),Core,batch,Cold Hold - EOD*,False,0.5,1.1,10% trim loss,SKU-005
+PREP-07,CH-TND,Chicken Tenderloins Skewered,Core,pc,Cold Hold - EOD*,False,10.0,1.02,3 strips per serving,SKU-006
+PREP-08,BF-PAT,Halal Beef Patty Pressed,Core,pc,Cold Hold - 24 hrs,True,6.0,1.0,1 patty per burger,SKU-007
+PREP-09,CH-HLU,Halloumi Sliced Portions,Other,pc,Cold Hold - 48 hrs,True,6.0,1.0,2 slices per portion,SKU-010
+PREP-10,SR-BCH,Spicy Rice (Combi Batch),Combi,batch,Warmer - 4 hours,False,1.0,1.05,1 batch = 20 portions,SKU-044
+PREP-11,SR-POR,Spicy Rice (Individual Portion),Core,portion,Warmer - 2 hours,False,6.0,1.0,Pre-portioned 180g bowls,SKU-044
+PREP-12,WR-BCH,Fragrant White Rice (Combi Batch),Combi,batch,Warmer - 4 hours,False,1.0,1.02,1 batch = 20 portions,SKU-043
+PREP-13,MV-BCH,Mixed Vegetables (Combi Batch),Combi,batch,Warmer - 4 hours,False,1.0,1.04,1 batch = 15 sides,SKU-019
+PREP-14,MV-POR,Mixed Vegetables (Side Portion),Other,portion,Warmer - 2 hours,False,4.0,1.0,Pre-portioned 120g,SKU-019
+PREP-15,CR-COB,Corn-on-the-Cob Buttered,Combi,pc,Warmer - 4 hours,False,6.0,1.0,Half-ear charred finish,SKU-018
+PREP-16,FR-SWP,Sweet Potato Fries Blanched,Other,portion,Cold Hold - EOD*,False,5.0,1.03,150g portion basket,SKU-016
+PREP-17,FR-REG,Regular Skin-On Fries Portion,Other,portion,Cold Hold - EOD*,False,8.0,1.03,160g portion basket,SKU-017
+PREP-18,BR-BOL,Bolo (Portuguese Roll) Proofed,Other,pc,Room - 24 hrs,True,6.0,1.0,Burger & Dip roll,SKU-021
+PREP-19,BR-PIT,Pita Bread Grilled Prep,Other,pc,Room - 24 hrs,True,6.0,1.0,Pita pocket base,SKU-020
+PREP-20,BR-WRP,Tortilla Wrap Tempered,Other,pc,Room - 24 hrs,True,6.0,1.0,10-inch wrap,SKU-022
+PREP-21,BR-GAR,Garlic Bread Buttered Half,Combi,pc,Warmer - 2 hours,False,4.0,1.0,Toasted per order,SKU-023
+PREP-22,CS-MIX,Coleslaw Dressed (Batch),Core,batch,Cold Hold - EOD*,False,1.0,1.05,1 batch = 18 sides,SKU-042
+PREP-23,SL-ROM,Caesar Romaine Washed (Batch),Core,batch,Cold Hold - EOD*,False,1.0,1.08,8% outer leaf trim,SKU-027
+PREP-24,SL-ICE,Burger Iceberg Shredded,Core,batch,Cold Hold - EOD*,False,1.0,1.06,6% core trim,SKU-028
+PREP-25,VG-TOM,Vine Tomato Sliced,Core,batch,Cold Hold - EOD*,False,1.0,1.04,Burger & Salad slice,SKU-030
+PREP-26,VG-PEP,Grilled Peppers & Onions Mix,Core,batch,Cold Hold - EOD*,False,1.0,1.08,Espetada & Bowl garnish,SKU-032
+PREP-27,SC-HOT,Peri-Peri Hot Basting Decant,Core,btl,Ambient - 7 days,True,2.0,1.0,Squeeze bottle fill,SKU-047
+PREP-28,SC-MLD,Peri-Peri Mild Basting Decant,Core,btl,Ambient - 7 days,True,2.0,1.0,Squeeze bottle fill,SKU-048
+PREP-29,SC-LMH,Lemon & Herb Basting Decant,Core,btl,Ambient - 7 days,True,2.0,1.0,Squeeze bottle fill,SKU-049
+PREP-30,SP-MSH,Creamy Mushroom Soup Pot,Other,batch,Warmer - 4 hours,False,1.0,1.0,1 pot = 12 bowls,SKU-057
+PREP-31,DS-CHK,Caramel Cheesecake Plated,Other,pc,Cold Hold - 48 hrs,True,4.0,1.0,Thawed slice ready,SKU-024
+PREP-32,TH-CHK,Thawing Whole Chicken Backup,Thaw,pc,Chiller Thaw - 24h,True,10.0,1.0,Next-day safety stock,SKU-015
+PREP-33,TH-FRZ,Thawing Portuguese Rolls & Pita,Thaw,pkt,Chiller Thaw - 12h,True,4.0,1.0,Next-day bakery thaw,SKU-021
+PREP-34,TH-BRW,Thawing Beef Patties & Desserts,Thaw,pc,Chiller Thaw - 12h,True,6.0,1.0,Next-day protein/dessert thaw,SKU-007
+PREP-35,BV-CIT,Citrus Wedges & Iced Tea Pitcher,Other,batch,Cold Hold - EOD*,False,1.0,1.02,Bar prep pitcher,SKU-065

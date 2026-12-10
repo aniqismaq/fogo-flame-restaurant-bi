@@ -1,0 +1,28 @@
+// ============================================================================
+// 06_Campaign_Loyalty_Measures.dax — IMP-04 COALESCE empty-state safe
+// ============================================================================
+
+Campaign Target Qty = COALESCE ( SUM ( FactCampaignTargets[TargetQty] ), 0 )
+Campaign Actual Qty = COALESCE ( SUM ( FactCampaignTargets[ActualQty] ), 0 )
+Campaign Actual Amt (RM) = COALESCE ( SUM ( FactCampaignTargets[ActualAmtRM] ), 0 )
+
+Campaign vs Target Qty =
+[Campaign Actual Qty] - [Campaign Target Qty]
+
+Campaign vs Target % =
+DIVIDE ( [Campaign Actual Qty] - [Campaign Target Qty], [Campaign Target Qty], BLANK () )
+
+Campaign Actual UPT =
+DIVIDE ( [Campaign Actual Qty], DIVIDE ( [Net Sales (RM)], 1000, BLANK () ), BLANK () )
+
+Campaign Target UPT =
+AVERAGE ( FactCampaignTargets[TargetUPT] )
+
+Campaign Balance To Go % =
+MAX ( 0, DIVIDE ( [Campaign Target Qty] - [Campaign Actual Qty], [Campaign Target Qty], 0 ) )
+
+Avg Qty per Day per Casa =
+VAR DayCasaPairs =
+    COUNTROWS ( SUMMARIZE ( FactCampaignTargets, DimDate[DateKey], DimCasa[CasaID] ) )
+RETURN
+DIVIDE ( [Campaign Actual Qty], DayCasaPairs, 0 )

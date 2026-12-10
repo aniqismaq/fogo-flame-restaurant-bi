@@ -1,0 +1,7 @@
+# Known Limitations & Scope Boundaries
+
+1. **Synthetic Demonstration Data**: All transactions, costs, employee rosters, and P&L figures are deterministically simulated (`seed=42`) rather than exported from a live production POS/ERP. Operational insights must not be cited as real-world financial returns.
+2. **Power BI Binary `.pbix` Container**: Power BI Desktop `.pbix` is a proprietary ZIP/binary format. Rather than fabricating or corrupting a `.pbix` binary, the platform supplies the complete serving export (`data/processed/powerbi_export/`), modular Power Query M (`.pq`), DAX library (`.dax`), valid JSON theme, and step-by-step Assembly Guide, paired with an executable Streamlit companion app.
+3. **EBITDA Scope (`ASM-07`)**: Financial reporting terminates at Restaurant-Level EBITDA (Before LTIP & FOREX). Corporate overhead, statutory tax, interest, LTIP, and FX are out of scope.
+4. **Live Intraday Simulation Cutoff**: `FY2027 P11` is simulated as an elapsed live snapshot through `2026-12-10 16:00` (`WK41`), with remaining `P11`–`P13` dates containing Targets and Forecasts only.
+5. **Write-Back Persistence**: In the reference SmartOps system, Patrao forecast overrides write back to a SQL database via Power Apps. Here, manager overrides are captured via the Excel submission template (`FogoFlame_Manager_Forecast_Submission_Template.xlsx`) and automated pipeline ingestion rather than a live Power Apps connector.

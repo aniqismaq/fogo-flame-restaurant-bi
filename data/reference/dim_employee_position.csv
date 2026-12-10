@@ -1,0 +1,9 @@
+PositionID,PositionCode,PositionName,LabourGroup,EmploymentTypeDefault,StandardHourlyRateRM,OTMultiplier,Tier1IdealFT,Tier2IdealFT,Tier3IdealFT
+POS-PAT,PATRAO,Patrao (Store General Manager),Casa Mgmt,FT,38.5,1.0,1,1,1
+POS-AP,AP,Assistant Patrao,Casa Mgmt,FT,26.0,1.0,2,1,1
+POS-MT,MT,Management Trainee,Casa Mgmt,FT,18.5,1.0,1,1,0
+POS-SV,SV,Shift Supervisor,Core Team,FT,14.5,1.5,3,2,2
+POS-BT,BT,Bar & Beverage Specialist,Core Team,FT,11.5,1.5,2,1,1
+POS-GRL,GRILLER,Flame Griller,Core Team,FT,12.5,1.5,4,3,2
+POS-HST,HOST,Guest Host / Cashier,Core Team,FT,10.5,1.5,3,2,2
+POS-CRW,CREW,Kitchen & Floor Crew,Core Team,PT,9.5,1.5,5,4,2
