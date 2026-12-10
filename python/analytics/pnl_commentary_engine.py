@@ -8,10 +8,10 @@ from python.utils.db_connector import query_df
 
 SECTIONS = [
     ("Net Sales", "Net Sales"),
-    ("COGS", "COGS"),
-    ("Restaurant Labour", "Restaurant Labour"),
-    ("Controllable OPEX", "Controllable OPEX"),
-    ("Non-Controllable OPEX", "Non-Controllable OPEX"),
+    ("Food & Supply Costs (COGS)", "COGS"),
+    ("Staff & Labour Costs", "Restaurant Labour"),
+    ("Controllable Operating Costs", "Controllable OPEX"),
+    ("Fixed & Non-Controllable Costs", "Non-Controllable OPEX"),
 ]
 
 
@@ -45,7 +45,7 @@ def generate_pnl_commentaries(
 
     commentaries: Dict[str, str] = {}
     for card_key, filter_name in SECTIONS:
-        if card_key in ("Controllable OPEX", "Non-Controllable OPEX"):
+        if filter_name in ("Controllable OPEX", "Non-Controllable OPEX"):
             sub = df[df["Level2Group"] == filter_name].copy()
         else:
             sub = df[df["Level1Section"] == filter_name].copy()
@@ -58,7 +58,7 @@ def generate_pnl_commentaries(
         tot_bud = float(sub["BudgetRM"].sum())
         tot_fav = float(sub["FavVarRM"].sum())
         pct = 100.0 * tot_fav / abs(tot_bud) if abs(tot_bud) > 1e-6 else 0.0
-        status_word = "favorable" if tot_fav >= 0 else "unfavorable"
+        status_word = "better than budget" if tot_fav >= 0 else ("worse than budget" if filter_name == "Net Sales" else "over budget")
 
         top_pos = sub.sort_values("FavVarRM", ascending=False).head(2)
         top_neg = sub.sort_values("FavVarRM", ascending=True).head(2)
@@ -75,8 +75,8 @@ def generate_pnl_commentaries(
         ) or "None"
 
         commentaries[card_key] = (
-            f"{card_key}: Actual RM {tot_act:,.0f} vs. Budget RM {tot_bud:,.0f} "
+            f"Actual RM {tot_act:,.0f} vs. Budget RM {tot_bud:,.0f} "
             f"({'+' if tot_fav >= 0 else '-'}RM {abs(tot_fav):,.0f}, {pct:+.1f}% {status_word}). "
-            f"Top favorable: {pos_str}. Main drag: {neg_str}."
+            f"Biggest boost: {pos_str}. Main drag: {neg_str}."
         )
     return commentaries

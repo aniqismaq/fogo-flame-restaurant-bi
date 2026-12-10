@@ -1,4 +1,4 @@
-"""Fogo & Flame Kitchen BI Platform — Companion & QA Web Dashboard (Streamlit)."""
+"""Fogo & Flame Kitchen — Public-Friendly Restaurant Analytics & BI Dashboard (Streamlit)."""
 from __future__ import annotations
 
 import sys
@@ -21,14 +21,14 @@ from dashboards.web_dashboard.data_access import (
     load_pnl_waterfall,
     run_query,
 )
-from python.analytics.labour_analytics import get_ft_ideal_vs_actual, get_tplh_tier_benchmark
+from python.analytics.labour_analytics import get_ft_ideal_vs_actual
 from python.analytics.pnl_commentary_engine import generate_pnl_commentaries
 from python.analytics.production_planner import calculate_prep_station_sheet, calculate_whole_chicken_schedule
 from python.analytics.recipe_costing import compute_menu_engineering, get_food_cost_variance
 from python.analytics.voc_analytics import get_voc_casa_summary
 
 st.set_page_config(
-    page_title="Fogo & Flame Kitchen BI Companion",
+    page_title="Fogo & Flame Kitchen — Restaurant BI Platform",
     page_icon="🔥",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -55,7 +55,7 @@ st.markdown(
             background: #EFF6FF;
             border: 1px solid #BFDBFE;
             border-radius: 6px;
-            padding: 8px 14px;
+            padding: 10px 14px;
             font-size: 13px;
             color: #1E293B;
             margin-bottom: 14px;
@@ -73,6 +73,31 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+ROLE_LABELS = {
+    "PATRAO": "Store Manager",
+    "AP": "Assistant Manager",
+    "MT": "Mgmt Trainee",
+    "SV": "Shift Supervisor",
+    "BT": "Bar Specialist",
+    "GRILLER": "Flame Griller",
+    "HOST": "Host / Cashier",
+    "CREW": "Kitchen & Floor Crew",
+}
+
+MODEL_LABELS = {
+    "HistGradientBoosting": "Gradient Boosted Trees (ML)",
+    "RidgeCalendar": "Calendar Regression",
+    "HoltWintersETS": "Holt-Winters Trend",
+    "SeasonalNaive4W": "4-Week Average Baseline",
+}
+
+MENU_QUADRANT_COLORS = {
+    "Top Performer (High Sales & High Profit)": "#0F766E",
+    "Crowd Favorite (High Sales, Lower Profit)": "#1E293B",
+    "Hidden Gem (Lower Sales, High Profit)": "#B45309",
+    "Needs Review (Low Sales & Low Profit)": "#B91C1C",
+}
+
 
 def kpi_card(label: str, value: str, sub: str = "", positive: bool = True) -> None:
     sub_cls = "kpi-sub-pos" if positive else "kpi-sub-neg"
@@ -85,52 +110,65 @@ def kpi_card(label: str, value: str, sub: str = "", positive: bool = True) -> No
 
 
 def main() -> None:
-    st.sidebar.markdown("## 🔥 Fogo & Flame BI")
-    st.sidebar.caption("Interactive Companion & QA Layer over DuckDB Warehouse")
+    st.sidebar.markdown("## 🔥 Fogo & Flame Kitchen")
+    st.sidebar.caption("Restaurant Operations & Financial BI Demo")
 
     opts = get_filter_options()
-    casa_list = ["ALL"] + [c["CasaID"] for c in opts["casas"]]
-    casa_names = {"ALL": "All 6 Casas (Group)"} | {c["CasaID"]: f"{c['CasaID']} — {c['CasaName']}" for c in opts["casas"]}
+    outlet_list = ["ALL"] + [c["CasaID"] for c in opts["casas"]]
+    outlet_names = {"ALL": "All 6 Outlets (Group)"} | {
+        c["CasaID"]: f"{c['CasaName']} ({c['CasaID']})" for c in opts["casas"]
+    }
 
     fy_choices = sorted({p["FiscalYear"] for p in opts["periods"]}, reverse=True)
     sel_fy = st.sidebar.selectbox("Fiscal Year", fy_choices, index=0)
     fp_choices = [p["FiscalPeriod"] for p in opts["periods"] if p["FiscalYear"] == sel_fy]
     default_fp_idx = fp_choices.index("P10") if "P10" in fp_choices else 0
-    sel_fp = st.sidebar.selectbox("Fiscal Period", fp_choices, index=default_fp_idx)
-    sel_casa = st.sidebar.selectbox("Casa (Branch)", casa_list, format_func=lambda x: casa_names[x])
+    sel_fp = st.sidebar.selectbox("4-Week Fiscal Period", fp_choices, index=default_fp_idx)
+    sel_casa = st.sidebar.selectbox("Restaurant Outlet", outlet_list, format_func=lambda x: outlet_names[x])
 
     pages = [
-        "1. Casa Snapshot",
-        "2. Sales Overview & Live Insights",
-        "3. Sales Forecast & FVA",
-        "4. Production Planning Guide",
-        "5. Management P&L",
-        "6. Inventory & Master (120 SKUs)",
-        "7. Recipe Costing & Purchasing",
-        "8. Campaign Tracker",
-        "9. HWI4Y Customer VoC",
-        "10. Data Quality & Reconciliation",
+        "1. Outlet Scorecard",
+        "2. Live Sales & Channel Mix",
+        "3. Sales Forecasting & Accuracy",
+        "4. Kitchen Prep Planner",
+        "5. Profit & Loss (P&L)",
+        "6. Inventory & Stock Control",
+        "7. Menu Profit & Suppliers",
+        "8. Promotions & Campaigns",
+        "9. Customer Feedback & Reviews",
+        "10. Data Accuracy & Audit",
     ]
-    page = st.sidebar.radio("Navigation", pages)
+    page = st.sidebar.radio("Dashboard Pages", pages)
+
+    with st.sidebar.expander("Quick Metric Guide"):
+        st.caption(
+            "**Net Sales**: Revenue after discounts/refunds, excluding 6% tax and 10% dine-in service charge.\n\n"
+            "**Average Order Value**: Net Sales divided by total completed orders.\n\n"
+            "**Orders / Floor Staff Hour**: Completed orders per frontline crew hour (excludes salaried managers).\n\n"
+            "**5-Star Rating %**: Percentage of customer surveys giving the maximum 5/5 score.\n\n"
+            "**Customer Loyalty Score (NPS)**: % of delighted Promoters (9–10) minus % of unhappy Detractors (0–6)."
+        )
+
     st.sidebar.markdown("---")
-    st.sidebar.caption("As-of: `2026-12-10 16:00` (`FY2027 P11`)  \n`*Core Team only` | `**Rating 5 only` | `Units in 'K`")
+    st.sidebar.caption("Snapshot as of `10 Dec 2026, 4:00 PM`  \nAll monetary figures in Malaysian Ringgit (`RM`)")
 
     st.markdown(
-        '<div class="companion-banner"><b>Interactive Companion & QA Verification Layer</b> — '
-        'Mirrors the 10-module Power BI enterprise model directly from <code>database/fogo_flame_bi.duckdb</code>. '
-        'All figures are synthetic demonstration data.</div>',
+        '<div class="companion-banner"><b>Interactive Restaurant BI Demo</b> — '
+        'Explore sales, kitchen prep, 120-item inventory, staff productivity, customer reviews, and Profit &amp; Loss '
+        'across 6 Malaysian outlets (simulated 2-year demonstration dataset).</div>',
         unsafe_allow_html=True,
     )
 
-    # 1. CASA SNAPSHOT
-    if page == "1. Casa Snapshot":
-        st.title(f"Casa Executive Scorecard — {sel_fy} {sel_fp}")
-        tab_dyn, tab_yest, tab_lw = st.tabs(["Dynamic Period", "Yesterday (2026-12-09)", "Last Week (WK40)"])
+    # 1. OUTLET SCORECARD
+    if page == "1. Outlet Scorecard":
+        st.title(f"Outlet Executive Scorecard — {sel_fy} {sel_fp}")
+        st.caption("High-level health check combining Sales, Customer Experience, and Team Productivity across all 6 outlets.")
+        tab_dyn, tab_yest, tab_lw = st.tabs(["Selected Period", "Yesterday (9 Dec 2026)", "Last Full Week (WK40)"])
 
         with tab_dyn:
             snap = load_casa_snapshot_kpis(sel_fy, sel_fp, sel_casa)
             if snap.empty:
-                st.info("No Activity for selection.")
+                st.info("No activity recorded for this selection.")
             else:
                 tot_ns = float(snap["NetSalesRM"].sum())
                 tot_tgt = float(snap["TargetSalesRM"].sum())
@@ -143,50 +181,84 @@ def main() -> None:
 
                 c1, c2, c3, c4 = st.columns(4)
                 with c1:
-                    kpi_card("Commercial: Net Sales", f"RM {tot_ns:,.0f}", f"{vs_tgt:+.1f}% vs Target", vs_tgt >= 0)
+                    kpi_card("Net Sales", f"RM {tot_ns:,.0f}", f"{vs_tgt:+.1f}% vs. Sales Target", vs_tgt >= 0)
                 with c2:
-                    kpi_card("Commercial: AC / TC", f"RM {ac:,.2f}", f"{tot_tc:,} TC | {snap['MemberTCPct'].mean():.1f}% Loyalty", True)
+                    kpi_card("Average Order Value", f"RM {ac:,.2f}", f"{tot_tc:,} Orders | {snap['MemberTCPct'].mean():.1f}% Loyalty Members", True)
                 with c3:
-                    kpi_card("Brand: Avg NPS", f"{snap['NPS'].mean():.1f}%", f"Svc {snap['ServiceQualityPct'].mean():.1f}%** | Food {snap['FoodQualityPct'].mean():.1f}%**", snap['NPS'].mean() >= 55)
+                    kpi_card("Customer Loyalty (NPS)", f"{snap['NPS'].mean():.1f}%", f"5-Star Service {snap['ServiceQualityPct'].mean():.1f}% | Food {snap['FoodQualityPct'].mean():.1f}%", snap["NPS"].mean() >= 55)
                 with c4:
-                    kpi_card("People: TPLH (*Core Team only)", f"{tplh:.2f}", f"Hours Diff: {hrs_diff:+,.1f} hrs", hrs_diff <= 0)
+                    kpi_card("Orders / Floor Staff Hour", f"{tplh:.2f}", f"Schedule Hours Variance: {hrs_diff:+,.1f} hrs", hrs_diff <= 0)
 
-                st.subheader("Branch Scorecard & Tier Benchmarking")
-                st.dataframe(
-                    snap[[
-                        "CasaID", "CasaName", "OutletTier", "PatraoName", "PatraoTenureYears",
-                        "NetSalesRM", "TargetSalesRM", "TC", "AverageCheckRM", "TPLH", "SPLH",
-                        "LabourCostPct", "NPS", "ServiceQualityPct", "FoodQualityPct"
-                    ]].round(2),
-                    use_container_width=True,
-                )
+                st.subheader("Outlet Performance Breakdown")
+                disp_snap = snap[[
+                    "CasaID", "CasaName", "OutletTier", "PatraoName", "PatraoTenureYears",
+                    "NetSalesRM", "TargetSalesRM", "TC", "AverageCheckRM", "TPLH", "SPLH",
+                    "LabourCostPct", "NPS", "ServiceQualityPct", "FoodQualityPct",
+                ]].round(2).rename(columns={
+                    "CasaID": "Code",
+                    "CasaName": "Outlet",
+                    "OutletTier": "Volume Tier",
+                    "PatraoName": "Store Manager",
+                    "PatraoTenureYears": "Manager Tenure (Yrs)",
+                    "NetSalesRM": "Net Sales (RM)",
+                    "TargetSalesRM": "Target Sales (RM)",
+                    "TC": "Orders",
+                    "AverageCheckRM": "Avg Order (RM)",
+                    "TPLH": "Orders / Floor Hr",
+                    "SPLH": "Sales / Total Hr (RM)",
+                    "LabourCostPct": "Labour Cost %",
+                    "NPS": "Loyalty Score (NPS %)",
+                    "ServiceQualityPct": "5-Star Service %",
+                    "FoodQualityPct": "5-Star Food %",
+                })
+                st.dataframe(disp_snap, use_container_width=True)
 
-                st.subheader("FT Ideal vs. Actual Headcount")
+                st.subheader("Full-Time Staffing: Target vs. Actual Headcount")
                 ft_df = get_ft_ideal_vs_actual(None if sel_casa == "ALL" else sel_casa)
+                ft_df["Role"] = ft_df["PositionCode"].map(ROLE_LABELS).fillna(ft_df["PositionCode"])
+                ft_melt = (
+                    ft_df.groupby("Role", as_index=False)[["IdealFT", "ActualFT"]]
+                    .sum()
+                    .rename(columns={"IdealFT": "Target Full-Time Staff", "ActualFT": "Actual Full-Time Staff"})
+                    .melt(id_vars="Role", var_name="Staffing", value_name="Headcount")
+                )
                 fig_ft = px.bar(
-                    ft_df.groupby("PositionCode", as_index=False)[["IdealFT", "ActualFT"]].sum().melt(id_vars="PositionCode"),
-                    x="PositionCode", y="value", color="variable", barmode="group",
-                    color_discrete_map={"IdealFT": "#1E293B", "ActualFT": "#0F766E"},
-                    title="Full-Time Staffing: Ideal vs. Actual by Role",
+                    ft_melt,
+                    x="Role", y="Headcount", color="Staffing", barmode="group",
+                    color_discrete_map={"Target Full-Time Staff": "#1E293B", "Actual Full-Time Staff": "#0F766E"},
+                    title="Full-Time Staff Headcount by Restaurant Role",
                 )
                 st.plotly_chart(fig_ft, use_container_width=True)
 
         with tab_yest:
             y_df = run_query(
-                "SELECT CasaID, CasaName, OutletTier, NetSalesRM, TargetSalesRM, TC, AverageCheckRM, TPLH, HoursDiff, NPS FROM vw_casa_snapshot_daily WHERE FullDate = DATE '2026-12-09' ORDER BY NetSalesRM DESC"
-            )
-            st.dataframe(y_df.round(2), use_container_width=True)
+                "SELECT CasaID, CasaName, OutletTier, NetSalesRM, TargetSalesRM, TC, AverageCheckRM, TPLH, HoursDiff, NPS "
+                "FROM vw_casa_snapshot_daily WHERE FullDate = DATE '2026-12-09' ORDER BY NetSalesRM DESC"
+            ).round(2).rename(columns={
+                "CasaID": "Code", "CasaName": "Outlet", "OutletTier": "Tier",
+                "NetSalesRM": "Net Sales (RM)", "TargetSalesRM": "Target Sales (RM)",
+                "TC": "Orders", "AverageCheckRM": "Avg Order (RM)",
+                "TPLH": "Orders / Floor Hr", "HoursDiff": "Hours Variance", "NPS": "NPS %",
+            })
+            st.dataframe(y_df, use_container_width=True)
 
         with tab_lw:
             lw_df = run_query(
-                "SELECT CasaID, CasaName, OutletTier, SUM(NetSalesRM) AS NetSalesRM, SUM(TargetSalesRM) AS TargetSalesRM, SUM(TC) AS TC, SUM(TC)/NULLIF(SUM(CoreTeamActualHours),0) AS TPLH FROM vw_casa_snapshot_daily WHERE FiscalYear='FY2027' AND FiscalWeek='WK40' GROUP BY 1,2,3 ORDER BY NetSalesRM DESC"
-            )
-            st.dataframe(lw_df.round(2), use_container_width=True)
+                "SELECT CasaID, CasaName, OutletTier, SUM(NetSalesRM) AS NetSalesRM, SUM(TargetSalesRM) AS TargetSalesRM, "
+                "SUM(TC) AS TC, SUM(TC)/NULLIF(SUM(CoreTeamActualHours),0) AS TPLH "
+                "FROM vw_casa_snapshot_daily WHERE FiscalYear='FY2027' AND FiscalWeek='WK40' GROUP BY 1,2,3 ORDER BY NetSalesRM DESC"
+            ).round(2).rename(columns={
+                "CasaID": "Code", "CasaName": "Outlet", "OutletTier": "Tier",
+                "NetSalesRM": "Net Sales (RM)", "TargetSalesRM": "Target Sales (RM)",
+                "TC": "Orders", "TPLH": "Orders / Floor Hr",
+            })
+            st.dataframe(lw_df, use_container_width=True)
 
-    # 2. SALES OVERVIEW
-    elif page == "2. Sales Overview & Live Insights":
-        st.title("Sales Overview — Intraday Pacing & Channel Mix")
-        t_live, t_det, t_day = st.tabs(["Live Insights (2026-12-10 16:00)", "Casa Detailed (PTD vs Full)", "Daypart & Malaysian Calendar"])
+    # 2. LIVE SALES & CHANNEL MIX
+    elif page == "2. Live Sales & Channel Mix":
+        st.title("Sales Overview — Live Intraday Pacing & Channel Mix")
+        st.caption("Track half-hourly sales against daily targets, compare Dine-In vs. Takeaway vs. Delivery, and see holiday effects.")
+        t_live, t_det, t_day = st.tabs(["Live Pacing (10 Dec, 4:00 PM)", "Period Pacing by Outlet", "Hourly Trends & Holidays"])
 
         with t_live:
             where_c = f"AND CasaID = '{sel_casa}'" if sel_casa != "ALL" else ""
@@ -214,24 +286,26 @@ def main() -> None:
 
             c1, c2, c3 = st.columns(3)
             with c1:
-                kpi_card("Live Sales (thru 16:00)", f"RM {tot_live:,.0f}", f"{'Ahead' if pace_diff >= 0 else 'Behind'} PTD pace by RM {abs(pace_diff):,.0f}", pace_diff >= 0)
+                kpi_card("Sales So Far (up to 4:00 PM)", f"RM {tot_live:,.0f}", f"{'Ahead of' if pace_diff >= 0 else 'Behind'} intraday pace by RM {abs(pace_diff):,.0f}", pace_diff >= 0)
             with c2:
-                kpi_card("Full-Day Target", f"RM {tot_day_tgt:,.0f}", f"Balance to Go: RM {rem_rm:,.0f}", True)
+                kpi_card("Full-Day Sales Target", f"RM {tot_day_tgt:,.0f}", f"Remaining Needed Today: RM {rem_rm:,.0f}", True)
             with c3:
-                kpi_card("Prescriptive Coaching", f"{rem_tc:,} TC Needed", f"At Live AC RM {live_ac:,.2f} to hit full-day target", True)
+                kpi_card("Estimated Orders Needed", f"{rem_tc:,} Orders", f"At today's RM {live_ac:,.2f} average order value", True)
 
             fig_l = go.Figure()
-            fig_l.add_bar(x=live_df["StartTime"], y=live_df["LiveSalesRM"], name="Live Sales", marker_color="#0F766E")
-            fig_l.add_scatter(x=live_df["StartTime"], y=live_df["TargetSalesRM"], name="30-Min Target", line=dict(color="#D9480F", width=2.5))
-            fig_l.add_scatter(x=live_df["StartTime"], y=live_df["HistAvgRM"], name="Historical Avg", line=dict(color="#64748B", dash="dot"))
-            fig_l.update_layout(title="30-Minute Intraday Sales Pacing (2026-12-10)", xaxis_title="Slot", yaxis_title="RM")
+            fig_l.add_bar(x=live_df["StartTime"], y=live_df["LiveSalesRM"], name="Actual Sales", marker_color="#0F766E")
+            fig_l.add_scatter(x=live_df["StartTime"], y=live_df["TargetSalesRM"], name="Target Pace", line=dict(color="#D9480F", width=2.5))
+            fig_l.add_scatter(x=live_df["StartTime"], y=live_df["HistAvgRM"], name="Typical Historical Day", line=dict(color="#64748B", dash="dot"))
+            fig_l.update_layout(title="30-Minute Sales Pacing (10 Dec 2026)", xaxis_title="Time Slot", yaxis_title="Sales (RM)")
             st.plotly_chart(fig_l, use_container_width=True)
 
             ch_df = run_query(
                 f"SELECT ChannelName, SUM(NetSalesRM) AS NetSalesRM, SUM(TC) AS TC FROM vw_sales_intraday_30min WHERE FullDate = DATE '2026-12-10' {where_c} GROUP BY 1"
+            ).rename(columns={"ChannelName": "Dining Channel", "NetSalesRM": "Net Sales (RM)", "TC": "Orders"})
+            fig_ch = px.bar(
+                ch_df, x="Net Sales (RM)", y="Dining Channel", orientation="h", color="Dining Channel",
+                color_discrete_sequence=["#0F766E", "#D9480F", "#1E293B"], title="Today's Sales by Channel",
             )
-            fig_ch = px.bar(ch_df, x="NetSalesRM", y="ChannelName", orientation="h", color="ChannelName",
-                            color_discrete_sequence=["#0F766E", "#D9480F", "#1E293B"], title="Channel Mix (Live Today)")
             st.plotly_chart(fig_ch, use_container_width=True)
 
         with t_det:
@@ -247,9 +321,21 @@ def main() -> None:
                 GROUP BY 1, 2 ORDER BY ActualSalesRM DESC
                 """
             )
-            det_df["vs_PTD_Target_%"] = np.where(det_df["PTD_TargetRM"] > 0, 100.0 * (det_df["ActualSalesRM"] - det_df["PTD_TargetRM"]) / det_df["PTD_TargetRM"], 0.0)
-            st.caption("IMP-03 Fix: Displays both PTD Target (elapsed dates only) and Full Period Target + Balance to Go.")
-            st.dataframe(det_df.round(2), use_container_width=True)
+            det_df["vs_Elapsed_Target_%"] = np.where(
+                det_df["PTD_TargetRM"] > 0,
+                100.0 * (det_df["ActualSalesRM"] - det_df["PTD_TargetRM"]) / det_df["PTD_TargetRM"],
+                0.0,
+            )
+            det_df = det_df.round(2).rename(columns={
+                "CasaID": "Code", "CasaName": "Outlet",
+                "ActualSalesRM": "Actual Sales (RM)",
+                "PTD_TargetRM": "Target to Date (RM)",
+                "FullPeriodTargetRM": "Full 4-Week Target (RM)",
+                "BalanceToGoRM": "Remaining to Full Target (RM)",
+                "vs_Elapsed_Target_%": "Pace vs. Target to Date (%)",
+            })
+            st.caption("Compares sales completed so far against the target for elapsed days only, alongside the full 4-week target.")
+            st.dataframe(det_df, use_container_width=True)
 
         with t_day:
             hol_df = run_query(
@@ -260,13 +346,14 @@ def main() -> None:
                 WHERE FiscalYear = '{sel_fy}' AND IsElapsedDate = TRUE
                 GROUP BY 1, 2, HourNum ORDER BY HourNum
                 """
-            )
-            fig_h = px.line(hol_df, x="HourLabel", y="AvgSlotSalesRM", color="DayType", title="Hourly Sales Profile by Malaysian Calendar Day Type")
+            ).rename(columns={"DayType": "Calendar Day Type", "HourLabel": "Hour of Day", "AvgSlotSalesRM": "Avg Sales per 30-Min Slot (RM)"})
+            fig_h = px.line(hol_df, x="Hour of Day", y="Avg Sales per 30-Min Slot (RM)", color="Calendar Day Type", title="Hourly Sales Pattern: Public Holidays vs. School Holidays vs. Regular Days")
             st.plotly_chart(fig_h, use_container_width=True)
 
-    # 3. SALES FORECAST & FVA
-    elif page == "3. Sales Forecast & FVA":
-        st.title("Sales Forecast & Forecast Value Added (FVA)")
+    # 3. SALES FORECASTING & ACCURACY
+    elif page == "3. Sales Forecasting & Accuracy":
+        st.title("Sales Forecasting & Manager Accuracy")
+        st.caption("Compares automated machine-learning daily sales forecasts against Store Manager adjustments.")
         where_c = f"AND CasaID = '{sel_casa}'" if sel_casa != "ALL" else ""
         fc_df = run_query(
             f"""
@@ -282,43 +369,68 @@ def main() -> None:
             o_wape = 100.0 * (eval_sub["ActualNetSalesRM"] - eval_sub["OriginalForecastRM"]).abs().sum() / eval_sub["ActualNetSalesRM"].sum()
             m_wape = 100.0 * (eval_sub["ActualNetSalesRM"] - eval_sub["ManagerForecastRM"]).abs().sum() / eval_sub["ActualNetSalesRM"].sum()
             fva = o_wape - m_wape
+            raw_m = str(eval_sub["ModelName"].iloc[0])
             c1, c2, c3 = st.columns(3)
             with c1:
-                kpi_card("Winning ML Model WAPE", f"{o_wape:.2f}%", f"Model: {eval_sub['ModelName'].iloc[0]}", True)
+                kpi_card("Automated Model Error", f"{o_wape:.2f}%", f"Best Model: {MODEL_LABELS.get(raw_m, raw_m)}", True)
             with c2:
-                kpi_card("Manager Override WAPE", f"{m_wape:.2f}%", "After SmartOps Patrao review", True)
+                kpi_card("After Manager Review Error", f"{m_wape:.2f}%", "With store-level event adjustments", True)
             with c3:
-                kpi_card("Forecast Value Added (FVA)", f"{fva:+.2f} pp", "Positive = Manager improved accuracy", fva >= 0)
+                kpi_card("Manager Accuracy Lift", f"{fva:+.2f} pp", "Positive = Manager overrides improved accuracy", fva >= 0)
 
         chart_p = PROJECT_ROOT / "outputs" / "charts" / "forecast_backtest_model_comparison.png"
         if chart_p.exists():
-            st.image(str(chart_p), caption="4-Fold Rolling-Origin Out-of-Sample CV Benchmark", width=680)
-        st.subheader("Daily Forecast & Override Log")
-        st.dataframe(fc_df.head(200), use_container_width=True)
+            st.image(str(chart_p), caption="Forecasting Model Comparison Across 4 Historical Test Windows (Lower Error % is Better)", width=680)
+        st.subheader("Recent Daily Forecasts & Manager Adjustments")
+        disp_fc = fc_df.head(200).copy()
+        disp_fc["ModelName"] = disp_fc["ModelName"].map(MODEL_LABELS).fillna(disp_fc["ModelName"])
+        disp_fc = disp_fc.rename(columns={
+            "FullDate": "Date", "FiscalPeriod": "Period", "CasaID": "Outlet",
+            "ModelName": "Forecast Model", "OriginalForecastRM": "Model Forecast (RM)",
+            "ManagerForecastRM": "Manager Forecast (RM)", "TargetSalesRM": "Sales Target (RM)",
+            "ActualNetSalesRM": "Actual Sales (RM)", "AdjReason": "Adjustment Reason",
+            "IsSpecialDay": "Holiday / Promo Day", "IsOnTimeTuesdaySubmission": "Submitted On Time (Tue)",
+        })
+        st.dataframe(disp_fc, use_container_width=True)
 
-    # 4. PRODUCTION PLANNING
-    elif page == "4. Production Planning Guide":
-        st.title("Kitchen Production Planning Guide & Item Mapping")
+    # 4. KITCHEN PREP PLANNER
+    elif page == "4. Kitchen Prep Planner":
+        st.title("Daily Kitchen Prep & Chicken Cooking Planner")
+        st.caption("Adjust today's expected Lunch and Dinner sales below to calculate hourly chicken cook batches (with a 1-hour lead time) and station prep quantities.")
         c1, c2, c3 = st.columns(3)
-        lunch_fc = c1.number_input("Lunch Sales Forecast (RM)", min_value=500.0, max_value=50000.0, value=5800.0, step=200.0)
-        dinner_fc = c2.number_input("Dinner Sales Forecast (RM)", min_value=500.0, max_value=50000.0, value=6600.0, step=200.0)
-        wc_upt = c3.number_input("Whole Chicken UPT", min_value=1.0, max_value=30.0, value=11.5, step=0.5)
+        lunch_fc = c1.number_input("Expected Lunch Sales (RM)", min_value=500.0, max_value=50000.0, value=5800.0, step=200.0)
+        dinner_fc = c2.number_input("Expected Dinner Sales (RM)", min_value=500.0, max_value=50000.0, value=6600.0, step=200.0)
+        wc_upt = c3.number_input("Whole Chickens per RM 1,000 Sales", min_value=1.0, max_value=30.0, value=11.5, step=0.5)
 
         tot_fc = lunch_fc + dinner_fc
-        st.subheader(f"Hourly Whole Chicken Cook Schedule (Total Forecast: RM {tot_fc:,.0f} | 1-Hour Lead Time)")
-        wc_df = calculate_whole_chicken_schedule(tot_fc, wc_upt)
+        st.subheader(f"Hourly Whole Chicken Cooking Schedule (Total Expected Sales: RM {tot_fc:,.0f})")
+        wc_df = calculate_whole_chicken_schedule(tot_fc, wc_upt).rename(columns={
+            "TimeIn": "Start Cooking At",
+            "DemandHour": "Ready for Hour",
+            "HourlySalesSharePct": "Share of Day Sales (%)",
+            "HourlyForecastRM": "Expected Hour Sales (RM)",
+            "WholeChickenUPT": "Chickens / RM 1K",
+            "BirdsToCook": "Whole Chickens to Cook",
+        })
         st.dataframe(wc_df, use_container_width=True)
 
-        st.subheader("4-Station Prep Matrix (IMP-06 Unique DisplayNames & 'Sml' Threshold)")
-        prep_df = calculate_prep_station_sheet(tot_fc, lunch_fc / max(tot_fc, 1.0))
+        st.subheader("Kitchen Station Prep Quantities")
+        st.caption("'Sml' indicates a small partial batch (< 0.5 batch/tray) to avoid unnecessary food waste.")
+        prep_df = calculate_prep_station_sheet(tot_fc, lunch_fc / max(tot_fc, 1.0)).rename(columns={
+            "PrepCode": "Code", "DisplayName": "Prep Item", "PrepStation": "Kitchen Station",
+            "PrepUOM": "Unit", "ShelfLifeLabel": "Shelf Life", "MOQ": "Min Batch",
+            "PrepMultiplier": "Yield Factor", "PrepMultiplierRemarks": "Notes",
+            "TotalPrepQty": "Total Prep Qty",
+        })
         st.dataframe(prep_df, use_container_width=True)
 
-    # 5. MANAGEMENT P&L
-    elif page == "5. Management P&L":
-        st.title(f"Management P&L — {sel_fy} {sel_fp} (Units in 'K)")
+    # 5. PROFIT & LOSS (P&L)
+    elif page == "5. Profit & Loss (P&L)":
+        st.title(f"Profit & Loss Statement (P&L) — {sel_fy} {sel_fp}")
+        st.caption("Shows how restaurant revenue flows down through food/supply costs, staff wages, and operating expenses to operating profit (in RM thousands).")
         pnl_df = load_pnl_waterfall(sel_fy, sel_fp, sel_casa)
         if pnl_df.empty:
-            st.info("No P&L data available for selection.")
+            st.info("No financial ledger data available for this selection.")
         else:
             ns = float(pnl_df.loc[pnl_df["Level1Section"] == "Net Sales", "ActualRM"].sum())
             cogs = float(pnl_df.loc[pnl_df["Level1Section"] == "COGS", "ActualRM"].sum())
@@ -335,39 +447,49 @@ def main() -> None:
 
             c1, c2, c3, c4 = st.columns(4)
             with c1:
-                kpi_card("Net Sales", f"RM {ns/1000:,.1f}K", f"vs Bud: {(ns-ns_bud)/1000:+,.1f}K", ns >= ns_bud)
+                kpi_card("Net Sales", f"RM {ns/1000:,.1f}K", f"vs. Budget: {(ns-ns_bud)/1000:+,.1f}K", ns >= ns_bud)
             with c2:
-                kpi_card("GP without Service Charge", f"RM {gp_wo/1000:,.1f}K", f"vs Bud: {gp_wo_var/1000:+,.1f}K (IMP-01)", gp_wo_var >= 0)
+                kpi_card("Gross Profit (Excl. Service Charge)", f"RM {gp_wo/1000:,.1f}K", f"vs. Budget: {gp_wo_var/1000:+,.1f}K (+ = Better)", gp_wo_var >= 0)
             with c3:
-                kpi_card("GP with Service Charge", f"RM {gp_w/1000:,.1f}K", f"Margin: {100*gp_w/max(ns,1):.1f}%", True)
+                kpi_card("Gross Profit (Incl. Service Charge)", f"RM {gp_w/1000:,.1f}K", f"Gross Margin: {100*gp_w/max(ns,1):.1f}%", True)
             with c4:
-                kpi_card("EBITDA (Before LTIP & FOREX)", f"RM {ebitda/1000:,.1f}K", f"EBITDA %: {100*ebitda/max(ns,1):.1f}%", ebitda >= 0)
+                kpi_card("Operating Profit (EBITDA)", f"RM {ebitda/1000:,.1f}K", f"Profit Margin: {100*ebitda/max(ns,1):.1f}%", ebitda >= 0)
 
             col_tbl, col_com = st.columns([2, 1])
             with col_tbl:
                 disp = pnl_df.copy()
                 for c in ("ActualRM", "BudgetRM", "PriorYearRM", "FavVarRM"):
                     disp[c] = (disp[c] / 1000.0).round(2)
-                disp["% Net Sales"] = (100.0 * pnl_df["ActualRM"] / max(ns, 1.0)).round(1)
+                disp["% of Sales"] = (100.0 * pnl_df["ActualRM"] / max(ns, 1.0)).round(1)
                 st.dataframe(
-                    disp[["GLAccountCode", "Level1Section", "Level2Group", "Level3LineItem", "ActualRM", "% Net Sales", "BudgetRM", "FavVarRM", "PriorYearRM"]].rename(
-                        columns={"ActualRM": "Actual ('K)", "BudgetRM": "Budget ('K)", "FavVarRM": "Fav Var ('K)", "PriorYearRM": "Prior Yr ('K)"}
+                    disp[["GLAccountCode", "Level1Section", "Level2Group", "Level3LineItem", "ActualRM", "% of Sales", "BudgetRM", "FavVarRM", "PriorYearRM"]].rename(
+                        columns={
+                            "GLAccountCode": "Account",
+                            "Level1Section": "P&L Section",
+                            "Level2Group": "Category",
+                            "Level3LineItem": "Line Item",
+                            "ActualRM": "Actual (RM 'K)",
+                            "BudgetRM": "Budget (RM 'K)",
+                            "FavVarRM": "vs. Budget (+ = Better)",
+                            "PriorYearRM": "Last Year (RM 'K)",
+                        }
                     ),
                     use_container_width=True,
                     height=540,
                 )
             with col_com:
-                st.subheader("5 Dynamic vs. Budget Commentaries")
+                st.subheader("Automated Performance Notes")
                 comms = generate_pnl_commentaries(sel_fy, sel_fp, None if sel_casa == "ALL" else sel_casa)
                 for k, txt in comms.items():
                     st.markdown(f'<div class="comment-card"><b>{k}</b><br>{txt}</div>', unsafe_allow_html=True)
 
-    # 6. INVENTORY & MASTER
-    elif page == "6. Inventory & Master (120 SKUs)":
-        st.title(f"Inventory Detailed & 120-SKU Master — {sel_fy} {sel_fp}")
-        t_det, t_mst = st.tabs(["Inventory Detailed & Shrinkage", "120-SKU Master & Branch Cost"])
+    # 6. INVENTORY & STOCK CONTROL
+    elif page == "6. Inventory & Stock Control":
+        st.title(f"Inventory Tracking & Full 120-Item Catalog — {sel_fy} {sel_fp}")
+        st.caption("Monitors food, drinks, packaging, cleaning supplies, and uniforms from delivery to physical stocktake.")
+        t_det, t_mst = st.tabs(["Stock Movement & Waste", "Full 120-Item Catalog"])
         with t_det:
-            unit_mode = st.radio("Display Unit", ["Cost (RM)", "Quantity"], horizontal=True)
+            unit_mode = st.radio("View Values In", ["Cost (RM)", "Quantity"], horizontal=True)
             where_c = f"AND CasaID = '{sel_casa}'" if sel_casa != "ALL" else ""
             inv_df = run_query(
                 f"""
@@ -386,37 +508,85 @@ def main() -> None:
                 ORDER BY TotalVarianceCostRM ASC
                 """
             )
-            top_shk = inv_df.head(10).sort_values("TotalVarianceCostRM")
-            fig_s = px.bar(top_shk, x="TotalVarianceCostRM", y="SKU_Name", orientation="h",
-                           color="H1_Category", title="Top 10 Inventory Total Variance / Shrinkage Cost Drivers (RM)")
+            top_shk = inv_df.head(10).sort_values("TotalVarianceCostRM").rename(columns={
+                "TotalVarianceCostRM": "Unexplained Loss + Waste (RM)",
+                "SKU_Name": "Item Name",
+                "H1_Category": "Department",
+            })
+            fig_s = px.bar(
+                top_shk, x="Unexplained Loss + Waste (RM)", y="Item Name", orientation="h",
+                color="Department", title="Top 10 Stock Loss & Waste Cost Drivers (RM)",
+            )
             st.plotly_chart(fig_s, use_container_width=True)
-            cols = ["SKU_ID", "SKU_Name", "H1_Category", "H2_GroupName", "RecipeUOM"]
-            cols += ["OpeningCostRM", "ReceiveCostRM", "UsageCostRM", "WasteCostRM", "ActualClosingCostRM", "TotalVarianceCostRM"] if unit_mode == "Cost (RM)" else ["OpeningQty", "ReceiveQty", "UsageQty", "WasteQty", "SysClosingQty", "ActualClosingQty"]
-            st.dataframe(inv_df[cols].round(2), use_container_width=True)
+
+            if unit_mode == "Cost (RM)":
+                disp_inv = inv_df[["SKU_ID", "SKU_Name", "H1_Category", "H2_GroupName", "RecipeUOM", "OpeningCostRM", "ReceiveCostRM", "UsageCostRM", "WasteCostRM", "ActualClosingCostRM", "TotalVarianceCostRM"]].round(2).rename(columns={
+                    "SKU_ID": "Item Code", "SKU_Name": "Item Name", "H1_Category": "Department", "H2_GroupName": "Sub-Category",
+                    "RecipeUOM": "Unit", "OpeningCostRM": "Opening Stock (RM)", "ReceiveCostRM": "Deliveries (RM)",
+                    "UsageCostRM": "Expected Usage (RM)", "WasteCostRM": "Recorded Waste (RM)",
+                    "ActualClosingCostRM": "Physical Count (RM)", "TotalVarianceCostRM": "Total Loss / Variance (RM)",
+                })
+            else:
+                disp_inv = inv_df[["SKU_ID", "SKU_Name", "H1_Category", "H2_GroupName", "RecipeUOM", "OpeningQty", "ReceiveQty", "UsageQty", "WasteQty", "SysClosingQty", "ActualClosingQty"]].round(2).rename(columns={
+                    "SKU_ID": "Item Code", "SKU_Name": "Item Name", "H1_Category": "Department", "H2_GroupName": "Sub-Category",
+                    "RecipeUOM": "Unit", "OpeningQty": "Opening Qty", "ReceiveQty": "Deliveries Qty",
+                    "UsageQty": "Expected Usage Qty", "WasteQty": "Recorded Waste Qty",
+                    "SysClosingQty": "Expected Closing Qty", "ActualClosingQty": "Physical Count Qty",
+                })
+            st.dataframe(disp_inv, use_container_width=True)
 
         with t_mst:
-            mst_df = run_query("SELECT SKU_ID, SKU_Name, H1_Category, H2_GroupName, H3_ConsolidatedName, PurchaseUOM, RecipeUOM, PackToRecipeFactor, StandardCostPerRecipeUOM, CountType, ShelfLifeDays, HalalCertified, PrimarySupplierID FROM DimInventoryItem ORDER BY SKU_ID")
-            cat_counts = mst_df.groupby(["H1_Category", "H2_GroupName"], as_index=False)["SKU_ID"].count().rename(columns={"SKU_ID": "SKU_Count"})
-            st.caption(f"Total Active Restaurant SKUs: {len(mst_df)} across {len(cat_counts)} sub-categories (IMP-05 normalized).")
+            mst_df = run_query(
+                "SELECT SKU_ID, SKU_Name, H1_Category, H2_GroupName, H3_ConsolidatedName, PurchaseUOM, RecipeUOM, "
+                "PackToRecipeFactor, StandardCostPerRecipeUOM, CountType, ShelfLifeDays, HalalCertified, PrimarySupplierID "
+                "FROM DimInventoryItem ORDER BY SKU_ID"
+            )
+            cat_counts = mst_df.groupby(["H1_Category", "H2_GroupName"], as_index=False)["SKU_ID"].count().rename(columns={
+                "H1_Category": "Department", "H2_GroupName": "Category Group", "SKU_ID": "Number of Items",
+            })
+            st.caption(f"{len(mst_df)} unique stock items across {len(cat_counts)} operational categories (with separate branch-level pricing).")
             st.dataframe(cat_counts, use_container_width=True)
-            st.dataframe(mst_df, use_container_width=True)
+            st.dataframe(mst_df.rename(columns={
+                "SKU_ID": "Item Code", "SKU_Name": "Item Name", "H1_Category": "Department",
+                "H2_GroupName": "Category Group", "H3_ConsolidatedName": "Item Family",
+                "PurchaseUOM": "Order Unit", "RecipeUOM": "Kitchen Unit",
+                "PackToRecipeFactor": "Units per Pack", "StandardCostPerRecipeUOM": "Std Cost / Unit (RM)",
+                "CountType": "Count Frequency", "ShelfLifeDays": "Shelf Life (Days)",
+                "HalalCertified": "Halal Certified", "PrimarySupplierID": "Supplier Code",
+            }), use_container_width=True)
 
-    # 7. RECIPE & PURCHASING
-    elif page == "7. Recipe Costing & Purchasing":
-        st.title("Recipe Costing, Menu Engineering & Supplier Scorecard")
+    # 7. MENU PROFIT & SUPPLIERS
+    elif page == "7. Menu Profit & Suppliers":
+        st.title("Menu Profitability, Food Cost & Supplier Performance")
+        st.caption("Identifies which dishes drive both sales volume and profit, compares ideal vs. actual food cost, and scores supplier reliability.")
         c1, c2 = st.columns(2)
         with c1:
             fc_var = get_food_cost_variance(sel_fy)
             fc_p = fc_var[fc_var["FiscalPeriod"] == sel_fp] if not fc_var.empty else fc_var
-            fig_fc = px.bar(fc_p.melt(id_vars="CasaID", value_vars=["TheoreticalFoodCostPct", "ActualFoodCostPct"]),
-                            x="CasaID", y="value", color="variable", barmode="group",
-                            color_discrete_map={"TheoreticalFoodCostPct": "#0F766E", "ActualFoodCostPct": "#D9480F"},
-                            title=f"Theoretical vs. Actual Food Cost % ({sel_fy} {sel_fp})")
+            fc_melt = fc_p.rename(columns={
+                "TheoreticalFoodCostPct": "Ideal Recipe Cost %",
+                "ActualFoodCostPct": "Actual Kitchen Cost %",
+            }).melt(id_vars="CasaID", value_vars=["Ideal Recipe Cost %", "Actual Kitchen Cost %"], var_name="Cost Basis", value_name="Food Cost % of Sales")
+            fig_fc = px.bar(
+                fc_melt, x="CasaID", y="Food Cost % of Sales", color="Cost Basis", barmode="group",
+                color_discrete_map={"Ideal Recipe Cost %": "#0F766E", "Actual Kitchen Cost %": "#D9480F"},
+                title=f"Ideal Recipe vs. Actual Food Cost % ({sel_fy} {sel_fp})",
+            )
+            fig_fc.update_layout(xaxis_title="Outlet")
             st.plotly_chart(fig_fc, use_container_width=True)
         with c2:
             me = compute_menu_engineering(sel_fy)
-            fig_me = px.scatter(me, x="UnitsSold", y="StandardMarginRM", color="MenuQuadrant", hover_name="MenuItemName",
-                                size="TotalNetSalesRM", title=f"Menu Engineering Matrix ({sel_fy})")
+            fig_me = px.scatter(
+                me, x="UnitsSold", y="StandardMarginRM", color="MenuQuadrant", hover_name="MenuItemName",
+                size="TotalNetSalesRM", color_discrete_map=MENU_QUADRANT_COLORS,
+                labels={
+                    "UnitsSold": "Total Portions Sold",
+                    "StandardMarginRM": "Profit per Dish (RM)",
+                    "MenuQuadrant": "Menu Performance Group",
+                    "TotalNetSalesRM": "Total Sales (RM)",
+                },
+                title=f"Menu Profitability vs. Popularity Matrix ({sel_fy})",
+            )
             st.plotly_chart(fig_me, use_container_width=True)
 
         sup_df = run_query(
@@ -429,13 +599,19 @@ def main() -> None:
             WHERE FiscalYear = '{sel_fy}' AND FiscalPeriod = '{sel_fp}'
             GROUP BY 1, 2, 3 ORDER BY ReceivedRM DESC
             """
-        )
-        st.subheader("Supplier Scorecard (OTIF % & Purchase Price Variance)")
-        st.dataframe(sup_df.round(2), use_container_width=True)
+        ).round(2).rename(columns={
+            "SupplierID": "Code", "SupplierName": "Supplier Name", "SupplierCategory": "Category",
+            "TotalPOs": "Purchase Orders", "ReceivedRM": "Deliveries Value (RM)",
+            "PPV_RM": "Price Variance vs. Contract (RM)", "AvgLeadDays": "Avg Delivery Days",
+            "OTIF_Pct": "On-Time & Complete %",
+        })
+        st.subheader("Supplier Reliability & Price Variance Scorecard")
+        st.dataframe(sup_df, use_container_width=True)
 
-    # 8. CAMPAIGN TRACKER
-    elif page == "8. Campaign Tracker":
-        st.title(f"Campaign & Promotion Tracker — {sel_fy} {sel_fp}")
+    # 8. PROMOTIONS & CAMPAIGNS
+    elif page == "8. Promotions & Campaigns":
+        st.title(f"Promotions & Marketing Campaigns — {sel_fy} {sel_fp}")
+        st.caption("Tracks how promotional combos and app deals perform against unit and sales targets.")
         where_c = f"AND CasaID = '{sel_casa}'" if sel_casa != "ALL" else ""
         cmp_df = run_query(
             f"""
@@ -449,14 +625,22 @@ def main() -> None:
             """
         )
         if cmp_df.empty:
-            st.info("No Campaign Activity in selection.")
+            st.info("No campaign activity recorded for this selection.")
         else:
             cmp_df["vsTargetPct"] = (100.0 * (cmp_df["ActualQty"] - cmp_df["TargetQty"]) / cmp_df["TargetQty"].replace(0, np.nan)).fillna(0.0)
-            st.dataframe(cmp_df.round(2), use_container_width=True)
+            disp_cmp = cmp_df.round(2).rename(columns={
+                "CampaignID": "Code", "CampaignName": "Campaign", "SubCampaignName": "Offer Name",
+                "IsSpecificCasa": "Selected Outlets Only", "TargetQty": "Target Units",
+                "ActualQty": "Actual Units Sold", "ActualAmtRM": "Promo Revenue (RM)",
+                "TargetUPT": "Target Units / RM 1K", "ActualUPT": "Actual Units / RM 1K",
+                "vsTargetPct": "vs. Target (%)",
+            })
+            st.dataframe(disp_cmp, use_container_width=True)
 
-    # 9. HWI4Y CUSTOMER VOC
-    elif page == "9. HWI4Y Customer VoC":
-        st.title("HWI4Y — Customer Experience & VoC Analytics")
+    # 9. CUSTOMER FEEDBACK & REVIEWS
+    elif page == "9. Customer Feedback & Reviews":
+        st.title("Customer Experience, Ratings & Reviews")
+        st.caption("Monitors guest satisfaction, 5-star food & service consistency, and what guests say in their own words.")
         voc = get_voc_casa_summary(sel_fy)
         if not voc.empty:
             tot_r = int(voc["TotalResponses"].sum())
@@ -466,13 +650,22 @@ def main() -> None:
             needed = int(voc["PromotersNeededFor60NPS"].sum())
             c1, c2, c3 = st.columns(3)
             with c1:
-                kpi_card("Group NPS", f"{nps:.1f}%", "Target: 60.0%", nps >= 60.0)
+                kpi_card("Customer Loyalty Score (NPS)", f"{nps:.1f}%", "Company Target: 60.0%", nps >= 60.0)
             with c2:
-                kpi_card("NPS Target Tracker", f"{needed:,} Promoters Needed" if nps < 60 else "On Target!", "To reach 60.0% NPS across Casas", nps >= 60)
+                kpi_card("Target Tracker", f"{needed:,} Happy Guests Needed" if nps < 60 else "On Target!", "Additional 9–10 ratings needed to hit 60% NPS", nps >= 60)
             with c3:
-                kpi_card("Complaints / 1,000 Guest Covers", f"{voc['ComplaintsPer1000Covers'].mean():.2f}", "IMP-08: Explicit Guest Covers denominator", True)
+                kpi_card("Complaints / 1,000 Guests", f"{voc['ComplaintsPer1000Covers'].mean():.2f}", "Measured per 1,000 dining & takeaway guests", True)
 
-            st.dataframe(voc.round(2), use_container_width=True)
+            disp_voc = voc.round(2).rename(columns={
+                "CasaID": "Code", "CasaName": "Outlet", "OutletTier": "Tier",
+                "TotalResponses": "Surveys", "Promoters": "Promoters (9–10)",
+                "Passives": "Passives (7–8)", "Detractors": "Detractors (0–6)",
+                "Compliments": "Compliments", "Complaints": "Complaints",
+                "GuestCovers": "Total Guests Served", "NPS": "Loyalty Score (NPS %)",
+                "ComplaintsPer1000Covers": "Complaints / 1,000 Guests",
+                "PromotersNeededFor60NPS": "Promoters Needed for 60%",
+            })
+            st.dataframe(disp_voc, use_container_width=True)
 
         fb_verbatims = run_query(
             f"""
@@ -484,24 +677,44 @@ def main() -> None:
             WHERE d.FiscalYear = '{sel_fy}'
             ORDER BY d.FullDate DESC LIMIT 100
             """
-        )
-        st.subheader("Recent Survey Verbatim Comments")
+        ).rename(columns={
+            "FeedbackID": "Review ID", "FullDate": "Date", "CasaID": "Outlet",
+            "ComplaintCategory": "Topic", "FoodType": "Menu Area",
+            "Source": "Channel", "NPS_Score": "Recommend (0–10)",
+            "ServiceRating": "Service (1–5)", "FoodRating": "Food (1–5)",
+            "FeedbackSentiment": "Type", "CommentText": "Guest Comment",
+        })
+        st.subheader("Recent Guest Comments")
         st.dataframe(fb_verbatims, use_container_width=True)
 
-    # 10. DATA QUALITY & RECONCILIATION
+    # 10. DATA ACCURACY & AUDIT
     else:
-        st.title("Data Quality & Cross-Module Reconciliation Control Tower")
+        st.title("Data Accuracy & Financial Reconciliation Audit")
+        st.caption("Automated checks proving that POS tills, warehouse stocktakes, payroll, and Profit & Loss accounts agree with zero unexplained gaps.")
         gov = load_governance_artifacts()
         recon_df = run_query((PROJECT_ROOT / "database" / "queries" / "reconciliation_checks.sql").read_text(encoding="utf-8"))
-        st.subheader("Cross-Module Reconciliation Checks")
+        check_labels = {
+            "POS_TO_PNL_NET_SALES": "POS Till Sales vs. P&L Net Sales",
+            "POS_TO_PNL_SERVICE_CHARGE": "Dine-In Service Charge vs. P&L Other Income",
+            "INVENTORY_CONTINUITY_EQ": "Opening + Deliveries - Usage - Waste = Expected Closing",
+            "GRN_TO_INVENTORY_RECEIVE": "Supplier Deliveries (GRN) vs. Stock Received",
+            "LABOUR_TO_PNL_COST": "Staff Timesheet Cost vs. P&L Labour Expense",
+            "PNL_COGS_SANITY_PCT": "Food & Supply Cost % Within Expected Range",
+        }
+        recon_df["check_name"] = recon_df["check_name"].map(check_labels).fillna(recon_df["check_name"])
+        recon_df = recon_df.rename(columns={
+            "check_name": "Audit Check", "expected_val": "Expected Value",
+            "actual_val": "Actual Value", "abs_diff": "Difference", "status": "Result",
+        })
+        st.subheader("Automated Cross-System Tie-Outs")
         st.dataframe(recon_df, use_container_width=True)
 
         c1, c2 = st.columns(2)
         with c1:
-            st.subheader("Warehouse Data Quality Scorecard")
+            st.subheader("Table Completeness Scorecard")
             st.dataframe(gov["dq_df"], use_container_width=True)
         with c2:
-            st.subheader("Exception & Quarantine Register")
+            st.subheader("Flagged Operational Exceptions & Quarantined Rows")
             st.dataframe(gov["exc_df"], use_container_width=True)
 
 

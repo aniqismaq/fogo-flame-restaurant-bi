@@ -36,12 +36,12 @@ def compute_menu_engineering(fiscal_year: str = "FY2027") -> pd.DataFrame:
         hi_pop = r["UnitsSold"] >= avg_units
         hi_mgn = r["StandardMarginRM"] >= avg_margin
         if hi_pop and hi_mgn:
-            return "Star"
+            return "Top Performer (High Sales & High Profit)"
         if hi_pop and not hi_mgn:
-            return "Plowhorse"
+            return "Crowd Favorite (High Sales, Lower Profit)"
         if not hi_pop and hi_mgn:
-            return "Puzzle"
-        return "Dog"
+            return "Hidden Gem (Lower Sales, High Profit)"
+        return "Needs Review (Low Sales & Low Profit)"
 
     df["MenuQuadrant"] = df.apply(_classify, axis=1)
     return df.sort_values("TotalContributionMarginRM", ascending=False).reset_index(drop=True)
