@@ -6,7 +6,7 @@ from python.utils.db_connector import query_df
 
 
 def compute_menu_engineering(fiscal_year: str = "FY2027") -> pd.DataFrame:
-    """Classify menu items into Star / Plowhorse / Puzzle / Dog using margin x popularity."""
+    """Classify menu items into Flagship / Traffic Driver / Hidden Gem / Underrated using margin x popularity."""
     sql = """
         SELECT
             m.MenuItemID,
@@ -36,12 +36,12 @@ def compute_menu_engineering(fiscal_year: str = "FY2027") -> pd.DataFrame:
         hi_pop = r["UnitsSold"] >= avg_units
         hi_mgn = r["StandardMarginRM"] >= avg_margin
         if hi_pop and hi_mgn:
-            return "Top Performer (High Sales & High Profit)"
+            return "Flagship"
         if hi_pop and not hi_mgn:
-            return "Crowd Favorite (High Sales, Lower Profit)"
+            return "Traffic Driver"
         if not hi_pop and hi_mgn:
-            return "Hidden Gem (Lower Sales, High Profit)"
-        return "Needs Review (Low Sales & Low Profit)"
+            return "Hidden Gem"
+        return "Underrated"
 
     df["MenuQuadrant"] = df.apply(_classify, axis=1)
     return df.sort_values("TotalContributionMarginRM", ascending=False).reset_index(drop=True)

@@ -92,10 +92,10 @@ MODEL_LABELS = {
 }
 
 MENU_QUADRANT_COLORS = {
-    "Top Performer (High Sales & High Profit)": "#0F766E",
-    "Crowd Favorite (High Sales, Lower Profit)": "#1E293B",
-    "Hidden Gem (Lower Sales, High Profit)": "#B45309",
-    "Needs Review (Low Sales & Low Profit)": "#B91C1C",
+    "Flagship": "#0F766E",
+    "Traffic Driver": "#1E293B",
+    "Hidden Gem": "#B45309",
+    "Underrated": "#B91C1C",
 }
 
 
@@ -588,6 +588,7 @@ def main() -> None:
                 title=f"Menu Profitability vs. Popularity Matrix ({sel_fy})",
             )
             st.plotly_chart(fig_me, use_container_width=True)
+            st.caption("Flagship = High Sales & High Profit | Traffic Driver = High Sales, Lower Profit | Hidden Gem = Lower Sales, High Profit | Underrated = Lower Sales & Lower Profit")
 
         sup_df = run_query(
             f"""
